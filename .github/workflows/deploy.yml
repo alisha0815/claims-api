@@ -3,8 +3,11 @@ name: Deploy
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "web/**"
+    paths:
+      - "ClaimsApi/**"
+      - "*.sln"
+      - "global.json"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
