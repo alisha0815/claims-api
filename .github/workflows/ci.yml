@@ -7,7 +7,7 @@ on:
       - "web/**"
   push:
     branches: [main]
-     dpaths-ignore:
+    paths-ignore:
       - "web/**"
 
 permissions:
