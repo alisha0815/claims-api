@@ -1,7 +1,7 @@
 # Claims desk — DESIGN.md
 
 > Structure adapted from the Stripe DESIGN.md on getdesign.md. All values below are Claims desk's own, taken from the "Claims API screen design" canvas (Main and Today boards).
-> This file is the source of truth. Change it first, then the Design System, then `app/globals.css` and `components/ui`.
+> This file is the source of truth. Change it first, then the Design System, then `web/app/globals.css` and `web/components/ui`.
 
 ## Overview
 
@@ -165,7 +165,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 **Sizes.** One height (44px) for every button. Text buttons pad `0 18px`; icon-only buttons are 44×44. There is no small size.
 
-**In code** (`components/ui/button.tsx`) the variants keep shadcn/ui names, because other shadcn components call them by those names:
+**In code** (`web/components/ui/button.tsx`) the variants keep shadcn/ui names, because other shadcn components call them by those names:
 
 | Component          | `variant`     | `size`              |
 | ------------------ | ------------- | ------------------- |
@@ -291,11 +291,11 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 1. Change one component or token group at a time.
 2. Refer to tokens by name (`{colors.primary}`, `{rounded.lg}`), not by raw value.
-3. Order of change: this file → Design System (Claude Design) → `app/globals.css` → `components/ui`.
+3. Order of change: this file → Design System (Claude Design) → `web/app/globals.css` → `web/components/ui`.
 4. Run `npx @google/design.md lint DESIGN.md` after edits.
 5. Add new variants as new entries; don't change the meaning of an existing token.
 
-### Mapping to shadcn/ui variables (`app/globals.css`)
+### Mapping to shadcn/ui variables (`web/app/globals.css`)
 
 | shadcn variable                             | Token                     |
 | ------------------------------------------- | ------------------------- |
