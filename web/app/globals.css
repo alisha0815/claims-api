@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Light theme only (DESIGN.md). Kept so `dark:` classes in components/ui
+   only apply under a `.dark` class, which we never set — not on OS dark mode. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -40,6 +42,25 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-primary-hover: var(--primary-hover);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-hairline-row: var(--hairline-row);
+  --color-hairline-control: var(--hairline-control);
+  --color-danger: var(--destructive);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-status-received: var(--status-received);
+  --color-status-received-foreground: var(--status-received-foreground);
+  --color-status-in-review: var(--status-in-review);
+  --color-status-in-review-foreground: var(--status-in-review-foreground);
+  --color-status-approved: var(--status-approved);
+  --color-status-approved-foreground: var(--status-approved-foreground);
+  --color-status-rejected: var(--status-rejected);
+  --color-status-rejected-foreground: var(--status-rejected-foreground);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-segment: 0 1px 2px rgba(0, 0, 0, 0.06);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,44 +70,69 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Values come from DESIGN.md (repo root). Change DESIGN.md first. */
 :root {
-  --background: #fafafa;
-  --foreground: #101010;
-  --card: #ffffff;
-  --card-foreground: #101010;
+  /* shadcn/ui variables, mapped as in DESIGN.md → "Mapping to shadcn/ui variables" */
+  --background: #fafafa; /* canvas */
+  --foreground: #101011; /* ink */
+  --card: #ffffff; /* surface */
+  --card-foreground: #101011;
   --popover: #ffffff;
-  --popover-foreground: #101010;
-  --primary: #5f6ad3;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f2;
-  --secondary-foreground: #101010;
+  --popover-foreground: #101011;
+  --primary: #5f6ad2;
+  --primary-foreground: #ffffff; /* on-primary */
+  --secondary: #f4f4f2; /* surface-muted */
+  --secondary-foreground: #101011;
   --muted: #f4f4f2;
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: #f4f4ff;
-  --accent-foreground: #101010;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #eaeaea;
-  --input: #eaeaea;
-  --ring: #5f6ad3;
+  --muted-foreground: #5b5d5c; /* ink-mute */
+  --accent: #f3f4ff; /* primary-soft */
+  --accent-foreground: #101011;
+  --destructive: #9a3b35; /* danger */
+  --border: rgba(0, 0, 0, 0.06); /* hairline */
+  --input: rgba(0, 0, 0, 0.45); /* hairline-input — ≥3:1, inputs only */
+  --ring: #5f6ad2;
+  --radius: 0.625rem; /* rounded.lg = 10px; sm = 6px, md = 8px via @theme */
+
+  /* Claims desk tokens without a shadcn equivalent */
+  --primary-hover: #4a55b8;
+  --surface-subtle: #f8f8f6;
+  --hairline-row: rgba(0, 0, 0, 0.04);
+  /* secondary button border, decorative */
+  --hairline-control: rgba(0, 0, 0, 0.12);
+  --danger-soft: #f7e3e0;
+  --danger-border: rgba(154, 59, 53, 0.35);
+  --success: #3a6650;
+  --success-soft: #e8f1ec;
+
+  /* Claim status: background + text/icon */
+  --status-received: #f4f4f2;
+  --status-received-foreground: #5b5d5c;
+  --status-in-review: #f7eed8;
+  --status-in-review-foreground: #7a5418;
+  --status-approved: #e8f1ec;
+  --status-approved-foreground: #3a6650;
+  --status-rejected: #f7e3e0;
+  --status-rejected-foreground: #9a3b35;
+
+  /* Not in DESIGN.md; kept for shadcn components */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
   --sidebar: #fafafa;
-  --sidebar-foreground: #101010;
-  --sidebar-primary: #5f6ad3;
+  --sidebar-foreground: #101011;
+  --sidebar-primary: #5f6ad2;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4ff;
-  --sidebar-accent-foreground: #101010;
-  --sidebar-border: #eaeaea;
-  --sidebar-ring: #5f6ad3;
+  --sidebar-accent: #f3f4ff;
+  --sidebar-accent-foreground: #101011;
+  --sidebar-border: rgba(0, 0, 0, 0.06);
+  --sidebar-ring: #5f6ad2;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
