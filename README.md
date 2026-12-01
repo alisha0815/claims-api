@@ -161,6 +161,15 @@ Requires the .NET 10 SDK, Docker and the `dotnet-ef` tool.
 - Migrations are applied manually before merging (database first, code second).
 - The API runs on App Service (Linux, F1) in Sweden Central. The database runs in Norway East, because B1ms wasn't available in Sweden Central for this subscription.
 
+## Frontend (`web/`)
+
+Next.js app deployed on Vercel: https://claims-desk.vercel.app
+
+- Pull request → Preview deployment (uses the QA API)
+- Merge to `main` → Staged production build (not live yet)
+- Promote to Production in the Vercel dashboard → live (uses the production API)
+- Set `API_BASE_URL` in `web/.env.local` for local development (see `.env.example`)
+
 ## Roadmap
 
 - [x] CRUD with business rules and status workflow
