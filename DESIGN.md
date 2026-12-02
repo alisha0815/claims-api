@@ -348,20 +348,20 @@ The size lives in a `:root` variable that changes at 48rem (768px); `@theme inli
 
 | Token                       | `:root` variable | Tailwind class                    |
 | --------------------------- | ---------------- | --------------------------------- |
-| `{typography.display-lg}`   | `--display-lg`   | `text-display-lg`                 |
-| `{typography.display-md}`   | `--display-md`   | `text-display-md`                 |
-| `{typography.stat}`         | `--stat`         | `text-stat`                       |
+| `{typography.display-lg}`   | `--display-lg`   | `font-heading text-display-lg`    |
+| `{typography.display-md}`   | `--display-md`   | `font-heading text-display-md`    |
+| `{typography.stat}`         | `--stat`         | `font-heading text-stat`          |
 | `{typography.body-lg}`      | `--body-lg`      | `text-body-lg`                    |
 | `{spacing.page-x}`          | `--page-x`       | `px-page-x`                       |
 | `{spacing.page-y}`          | `--page-y`       | `py-page-y`                       |
 | `{spacing.section}`         | `--section`      | `gap-section`, `space-y-section`  |
 | `{container.page}` (1200px) | — (fixed)        | `max-w-page` (with `box-content`) |
 
-The `text-*` classes set size, line height and letter spacing together.
+The `text-*` classes set size, line height and letter spacing together, but not the font family: add `font-heading` for the serif tokens. Only `h1`–`h3` get `font-heading` by default, so a `<p className="text-stat">` without it renders in Inter.
 
 ### Fixed type tokens → Tailwind classes (`web/app/globals.css`)
 
-The other type tokens keep one size at every width and live in `@theme` directly. Each `text-*` class sets size, line height, letter spacing and, where the token is not 400, font weight. Family and case are separate classes: add `font-heading` or `font-mono`, and `uppercase` for `label-mono`.
+The other type tokens keep one size at every width, with the value written directly in `@theme inline`. `@theme inline` creates the classes but no CSS variables, so `var(--text-label)` and the other `--text-*` names don't exist in CSS: use the classes. Each `text-*` class sets size, line height, letter spacing and, where the token is not 400, font weight. Family and case are separate classes: add `font-heading` or `font-mono`, and `uppercase` for `label-mono`.
 
 | Token                      | Tailwind class                                |
 | -------------------------- | --------------------------------------------- |
