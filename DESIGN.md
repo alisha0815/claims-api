@@ -31,6 +31,7 @@ One indigo (`{colors.primary}`) carries action: it fills the main button of an a
 - **Hairline Row** (`{colors.hairline-row}` — `rgba(0,0,0,0.04)`): Lines between table rows.
 - **Hairline Input** (`{colors.hairline-input}` — `rgba(0,0,0,0.45)`): Borders on inputs (text, date, number, textarea, select). At least 3:1 on `{colors.surface}` and `{colors.canvas}`, because the border is the only thing that shows where the field is.
 - **Hairline Control** (`{colors.hairline-control}` — `rgba(0,0,0,0.12)`): Borders on secondary buttons. Decorative — the button's text label identifies it.
+- **Hairline Strong** (`{colors.hairline-strong}` — `rgba(0,0,0,0.08)`): Border of the active segment in the filter (Level 2). Decorative — the active segment is also marked by its white background and `aria-current`.
 
 ### Text
 
@@ -75,21 +76,23 @@ Loaded with `next/font/google` and exposed as `--font-source-serif`, `--font-int
 
 ### Hierarchy
 
-| Token                      | Family | Size | Weight | Line Height | Letter Spacing | Use                                                    |
-| -------------------------- | ------ | ---- | ------ | ----------- | -------------- | ------------------------------------------------------ |
-| `{typography.display-xl}`  | serif  | 60px | 400    | 1.04        | -0.025em       | Home / overview title                                  |
-| `{typography.display-lg}`  | serif  | 52px | 400    | 1.06        | -0.025em       | Page title ("Claims", "Report a claim")                |
-| `{typography.display-md}`  | serif  | 48px | 400    | 1.08        | -0.025em       | Claim title, big claimed amount                        |
-| `{typography.stat}`        | serif  | 36px | 400    | 1.0         | -0.02em        | Summary card numbers (`tnum`)                          |
-| `{typography.heading-lg}`  | serif  | 28px | 400    | 1.2         | -0.015em       | Section title on a card ("Details", "Status")          |
-| `{typography.body-lg}`     | sans   | 17px | 400    | 1.6         | 0              | Page intro text                                        |
-| `{typography.body-md}`     | sans   | 14px | 400    | 1.5         | 0              | Default UI text, inputs, table cells                   |
-| `{typography.body-strong}` | sans   | 14px | 500    | 1.5         | 0              | Buttons, active nav, emphasis                          |
-| `{typography.label}`       | sans   | 13px | 500    | 1.4         | 0              | Form labels (in `{colors.ink-mute}`)                   |
-| `{typography.caption}`     | sans   | 12px | 400    | 1.5         | 0              | Helper text, notes under forms                         |
-| `{typography.mono-data}`   | mono   | 13px | 400    | 1.4         | 0              | IDs, policy numbers, dates, amounts in tables (`tnum`) |
-| `{typography.label-mono}`  | mono   | 11px | 500    | 1.2         | 0.08em         | Uppercase card labels, table headers                   |
-| `{typography.pill}`        | mono   | 11px | 500    | 1.2         | 0.06em         | Status pill text                                       |
+| Token                      | Family | Size (≥ 768px) | Size (< 768px) | Weight | Line Height | Letter Spacing | Use                                                    |
+| -------------------------- | ------ | -------------- | -------------- | ------ | ----------- | -------------- | ------------------------------------------------------ |
+| `{typography.display-xl}`  | serif  | 60px           | —              | 400    | 1.04        | -0.025em       | Home / overview title                                  |
+| `{typography.display-lg}`  | serif  | 52px           | 36px           | 400    | 1.06        | -0.025em       | Page title ("Claims", "Report a claim")                |
+| `{typography.display-md}`  | serif  | 48px           | 32px           | 400    | 1.08        | -0.025em       | Claim title, big claimed amount                        |
+| `{typography.stat}`        | serif  | 40px           | 32px           | 400    | 1.0         | -0.02em        | Summary card numbers (`tnum`)                          |
+| `{typography.heading-lg}`  | serif  | 28px           | —              | 400    | 1.2         | -0.015em       | Section title on a card ("Details", "Status")          |
+| `{typography.body-lg}`     | sans   | 17px           | 16px           | 400    | 1.6         | 0              | Page intro text                                        |
+| `{typography.body-md}`     | sans   | 14px           | —              | 400    | 1.5         | 0              | Default UI text, inputs, table cells                   |
+| `{typography.body-strong}` | sans   | 14px           | —              | 500    | 1.5         | 0              | Buttons, active nav, emphasis                          |
+| `{typography.label}`       | sans   | 13px           | —              | 500    | 1.4         | 0              | Form labels (in `{colors.ink-mute}`)                   |
+| `{typography.caption}`     | sans   | 12px           | —              | 400    | 1.5         | 0              | Helper text, notes under forms                         |
+| `{typography.mono-data}`   | mono   | 13px           | —              | 400    | 1.4         | 0              | IDs, policy numbers, dates, amounts in tables (`tnum`) |
+| `{typography.label-mono}`  | mono   | 11px           | —              | 500    | 1.2         | 0.08em         | Uppercase card labels, table headers                   |
+| `{typography.pill}`        | mono   | 11px           | —              | 500    | 1.2         | 0.06em         | Status pill text                                       |
+
+Sizes step down below 768px (48rem, Tailwind `md:`). `—` means no mobile size is defined yet: the token keeps the same size at every width. Line height and letter spacing do not change with width.
 
 ### Principles
 
@@ -105,24 +108,39 @@ Loaded with `next/font/google` and exposed as `--font-source-serif`, `--font-int
 
 - **Base unit:** 8px, with 4px and 12px for fine work.
 - **Tokens:** `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.lg}` 16px · `{spacing.xl}` 24px · `{spacing.xxl}` 32px · `{spacing.3xl}` 40px · `{spacing.4xl}` 56px.
-- **Page padding:** `{spacing.4xl}` top, `{spacing.xl}` sides (56px 24px). Mobile: `{spacing.xxl}` top, 20px sides (32px 20px).
-- **Gap between page sections:** `{spacing.xxl}` (32px).
+- **Responsive page tokens** (change at 768px):
+
+  | Token               | ≥ 768px | < 768px | Use                          |
+  | ------------------- | ------- | ------- | ---------------------------- |
+  | `{spacing.page-x}`  | 24px    | 20px    | Page padding, left and right |
+  | `{spacing.page-y}`  | 56px    | 32px    | Page padding, top and bottom |
+  | `{spacing.section}` | 32px    | 24px    | Gap between page sections    |
+
+- **Page padding:** `{spacing.page-y}` top and bottom, `{spacing.page-x}` sides (56px 24px; mobile 32px 20px).
+- **Gap between page sections:** `{spacing.section}` (32px; mobile 24px).
 - **Card padding:** `{spacing.xxl}` (32px) on main cards, `{spacing.xl}` (24px) on summary and side cards.
 - **Form fields:** `{spacing.lg}` (16px) between fields, 6px between a label and its input.
 
 ### Grid & Container
 
-- Content is centred in a **1200px** container.
+- Content is centred in a **1200px** container: `{container.page}` is the maximum width of the content, not counting `{spacing.page-x}`. On a wide screen the page is 1248px (24 + 1200 + 24).
+- Page container classes: `mx-auto box-content max-w-page px-page-x`, on one element.
+  - `mx-auto` centres it, `max-w-page` caps the content at 1200px, `px-page-x` adds the side padding.
+  - `box-content` makes `max-w-page` measure the content only, so the padding sits outside the 1200px instead of inside it. Don't add `w-full` to this element: with `box-content`, full width plus padding overflows the page.
+  - Children of the page container don't add `px-page-x` again.
+  - Put the page container in normal block flow, not directly inside a flex or grid container. There, `mx-auto` switches off stretching, so the container shrinks to the width of its content instead of filling the page. Space page sections with `space-y-section` on a block parent, or keep the flex column inside the page container.
+- Don't use Tailwind's built-in `container` class for pages. Its max width jumps at every breakpoint (640, 768, 1024, 1280, 1536px) instead of staying at 1200px.
+- A shared page container component comes with the first real page; until then, use the classes above.
 - Summary cards: `grid` with `repeat(auto-fit, minmax(200px, 1fr))`, gap `{spacing.lg}`.
 - Main + side layout (claim page): a wrapping flex row — main `flex: 999 1 560px`, side `flex: 1 1 320px`, gap `{spacing.xl}`.
 
 ## Elevation & Depth
 
-| Level | Treatment                                                                 | Use                          |
-| ----- | ------------------------------------------------------------------------- | ---------------------------- |
-| 0     | Flat                                                                      | Page, quiet panels           |
-| 1     | `1px {colors.hairline}` border + `box-shadow: 0 1px 2px rgba(0,0,0,0.03)` | Cards                        |
-| 2     | `1px rgba(0,0,0,0.08)` border + `box-shadow: 0 1px 2px rgba(0,0,0,0.06)`  | Active segment in the filter |
+| Level | Treatment                                                                        | Use                          |
+| ----- | -------------------------------------------------------------------------------- | ---------------------------- |
+| 0     | Flat                                                                             | Page, quiet panels           |
+| 1     | `1px {colors.hairline}` border + `box-shadow: 0 1px 2px rgba(0,0,0,0.03)`        | Cards                        |
+| 2     | `1px {colors.hairline-strong}` border + `box-shadow: 0 1px 2px rgba(0,0,0,0.06)` | Active segment in the filter |
 
 No larger shadows and no gradients. Depth comes from white cards on `{colors.canvas}`.
 
@@ -136,6 +154,8 @@ No larger shadows and no gradients. Depth comes from white cards on `{colors.can
 | `{rounded.md}`   | 8px    | Segmented filter track, messages, attachment chips, drop zone |
 | `{rounded.lg}`   | 10px   | Cards                                                         |
 | `{rounded.pill}` | 9999px | Status pills, role pills                                      |
+
+In code these are `rounded-sm`, `rounded-md`, `rounded-lg` and `rounded-full`. `web/app/globals.css` also defines `rounded-xl` to `rounded-4xl` (14–26px), derived from `--radius` for shadcn/ui components. They are not part of this scale: don't use them in app code.
 
 ## Components
 
@@ -198,7 +218,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 **`message`** — a result after an action.
 
-- Error: background `{colors.danger-soft}`, text `{colors.danger}`. Success: background `{colors.success-soft}`, text `{colors.success}`. `{rounded.md}`, padding `10px 12px`, 13px.
+- Error: background `{colors.danger-soft}`, text `{colors.danger}`. Success: background `{colors.success-soft}`, text `{colors.success}`. `{rounded.md}`, padding `10px 12px`, `{typography.body-md}`.
 
 ### Cards & Containers
 
@@ -209,6 +229,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 **`card-stat`** — summary numbers.
 
 - `card` with padding `20px 24px`: `{typography.label-mono}` label in `{colors.ink-mute}`, then the number in `{typography.stat}`.
+- For counts and short summary numbers only. Long money amounts need their own formatting and layout rules first.
 
 **`panel-muted`** — notes and the request log.
 
@@ -228,6 +249,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 **`nav-top`**
 
 - Background `{colors.surface}`, bottom 1px `{colors.hairline}`, padding `14px 24px` inside the 1200px container.
+- The nav has its own spacing: it keeps 24px sides on every screen size and does not use `{spacing.page-x}`. On mobile (< 768px) this puts the nav content 4px further in than the page content (24px vs 20px). This is intended.
 - Left: "Claims desk" in serif 24px, then nav links in 14px (active: `{colors.ink}` 500, others `{colors.ink-mute}`). Right: signed-in user and role pill.
 - Mobile (< 768px): nav links and the user move into a hamburger menu (`button-ghost`, 44×44, `aria-expanded`) on the right; only "Claims desk" and the menu button stay in the bar.
 
@@ -278,11 +300,11 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 ### Breakpoints
 
-| Name    | Width      | Key Changes                                                                                                  |
-| ------- | ---------- | ------------------------------------------------------------------------------------------------------------ |
-| Desktop | ≥ 1024px   | 1200px container; main + side columns side by side                                                           |
-| Tablet  | 768–1023px | Side panel drops below the main card                                                                         |
-| Mobile  | < 768px    | One column; hamburger nav; page padding 32px 20px; display titles step down (52 → 36px); summary cards stack |
+| Name    | Width      | Key Changes                                                                                                                                                                               |
+| ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop | ≥ 1024px   | 1200px container; main + side columns side by side                                                                                                                                        |
+| Tablet  | 768–1023px | Side panel drops below the main card                                                                                                                                                      |
+| Mobile  | < 768px    | One column; hamburger nav; page padding 32px 20px; section gap 24px; type steps down (display-lg 52 → 36px, display-md 48 → 32px, stat 40 → 32px, body-lg 17 → 16px); summary cards stack |
 
 ### Collapsing Strategy
 
@@ -295,7 +317,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 1. Change one component or token group at a time.
 2. Refer to tokens by name (`{colors.primary}`, `{rounded.lg}`), not by raw value.
-3. Order of change: this file → Design System (Claude Design) → `web/app/globals.css` → `web/components/ui`.
+3. Order of change: this file → Design System (Claude Design) → `web/app/globals.css` and `cn` in `web/lib/utils.ts` → `web/components/ui`.
 4. Run `npx @google/design.md lint DESIGN.md` after edits.
 5. Add new variants as new entries; don't change the meaning of an existing token.
 
@@ -319,3 +341,69 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 | `--input`                                   | `{colors.hairline-input}` |
 | `--ring`                                    | `{colors.primary}`        |
 | `--radius`                                  | `{rounded.lg}` (10px)     |
+
+### Responsive tokens → Tailwind classes (`web/app/globals.css`)
+
+The size lives in a `:root` variable that changes at 48rem (768px); `@theme inline` exposes it to Tailwind.
+
+| Token                       | `:root` variable | Tailwind class                    |
+| --------------------------- | ---------------- | --------------------------------- |
+| `{typography.display-lg}`   | `--display-lg`   | `font-heading text-display-lg`    |
+| `{typography.display-md}`   | `--display-md`   | `font-heading text-display-md`    |
+| `{typography.stat}`         | `--stat`         | `font-heading text-stat`          |
+| `{typography.body-lg}`      | `--body-lg`      | `text-body-lg`                    |
+| `{spacing.page-x}`          | `--page-x`       | `px-page-x`                       |
+| `{spacing.page-y}`          | `--page-y`       | `py-page-y`                       |
+| `{spacing.section}`         | `--section`      | `gap-section`, `space-y-section`  |
+| `{container.page}` (1200px) | — (fixed)        | `max-w-page` (with `box-content`) |
+
+The `text-*` classes set size, line height and letter spacing together, but not the font family: add `font-heading` for the serif tokens. Headings (`h1`–`h6`) get `font-heading` by default, so a `<p className="text-stat">` without it renders in Inter.
+
+### Fixed type tokens → Tailwind classes (`web/app/globals.css`)
+
+The other type tokens keep one size at every width, with the value written directly in `@theme inline`. `@theme inline` creates the classes but no CSS variables, so `var(--text-label)` and the other `--text-*` names don't exist in CSS: use the classes. Each `text-*` class sets size, line height, letter spacing and, where the token is not 400, font weight. Family and case are separate classes: add `font-heading` or `font-mono`, and `uppercase` for `label-mono`.
+
+| Token                      | Tailwind class                                |
+| -------------------------- | --------------------------------------------- |
+| `{typography.display-xl}`  | `font-heading text-display-xl`                |
+| `{typography.heading-lg}`  | `font-heading text-heading-lg`                |
+| `{typography.body-md}`     | `text-body-md`                                |
+| `{typography.body-strong}` | `text-body-strong`                            |
+| `{typography.label}`       | `text-label`                                  |
+| `{typography.caption}`     | `text-caption`                                |
+| `{typography.mono-data}`   | `font-mono text-mono-data` (+ `tabular-nums`) |
+| `{typography.label-mono}`  | `font-mono text-label-mono uppercase`         |
+| `{typography.pill}`        | `font-mono text-pill`                         |
+
+Use these instead of Tailwind's `text-sm` / `text-xs`: their line heights (1.43, 1.33) don't match the 1.5 in the Hierarchy table.
+
+### Custom Tailwind tokens and `cn()`
+
+Custom Tailwind tokens are defined in `web/app/globals.css` using `@theme`.
+
+When adding a new token, update the `cn` configuration in `web/lib/utils.ts` (`createCn`, under `extend.theme`) if it belongs to one of these categories:
+
+| CSS variable prefix | `cn` configuration |
+| ------------------- | ------------------ |
+| `--text-*`          | `theme.text`       |
+| `--spacing-*`       | `theme.spacing`    |
+| `--container-*`     | `theme.container`  |
+| `--shadow-*`        | `theme.shadow`     |
+
+**Examples:**
+
+- Adding `--text-heading-xl` → add `"heading-xl"` to `theme.text`.
+- Adding `--spacing-card` → add `"card"` to `theme.spacing`.
+- Adding `--container-content` → add `"content"` to `theme.container`.
+
+**When an update is not needed:**
+
+- Changing the value of an existing token.
+- Adding color tokens (`--color-*`) or border-radius tokens (`--radius-*`), as these are not currently extended in `cn`.
+- Changing component class names without introducing new custom tokens.
+
+**Why this matters:**
+
+`cn()` is built with `createCn()`, which only knows Tailwind's default scales. It must be told about custom tokens to recognize their utility classes and resolve conflicts correctly. Without registration, class merging gives unexpected results: `cn("text-stat", "text-primary")` reads `text-stat` as a color and drops it, and `cn("px-page-x", "px-4")` keeps both classes.
+
+Keep `web/app/globals.css` as the source of truth for token definitions and `web/lib/utils.ts` as the class-merging configuration. Import `cn` from `@/lib/utils`, not from the `cn` package directly, so the configuration applies.
