@@ -218,7 +218,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 **`message`** — a result after an action.
 
-- Error: background `{colors.danger-soft}`, text `{colors.danger}`. Success: background `{colors.success-soft}`, text `{colors.success}`. `{rounded.md}`, padding `10px 12px`, 13px.
+- Error: background `{colors.danger-soft}`, text `{colors.danger}`. Success: background `{colors.success-soft}`, text `{colors.success}`. `{rounded.md}`, padding `10px 12px`, `{typography.body-md}`.
 
 ### Cards & Containers
 

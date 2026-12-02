@@ -405,7 +405,7 @@ export default function DesignTokensPage() {
               checked against DESIGN.md. Resize the window across 768px to see
               the responsive values switch.
             </p>
-            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-body-md">
               {NAV.map(([id, label]) => (
                 <a
                   key={id}

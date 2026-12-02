@@ -224,7 +224,7 @@ export function TextOnBackgrounds() {
 }
 
 const INPUT =
-  "h-11 w-full min-w-0 rounded-sm border border-input bg-card px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring aria-invalid:border-destructive";
+  "h-11 w-full min-w-0 rounded-sm border border-input bg-card px-3 text-body-md text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring aria-invalid:border-destructive";
 
 /** DESIGN.md field + text-input. */
 export function TextField({
@@ -498,10 +498,10 @@ export function ClaimsTable() {
 export function Messages() {
   return (
     <div className="flex flex-col gap-3">
-      <p className="rounded-md bg-danger-soft px-3 py-2.5 text-[13px] text-destructive">
+      <p className="rounded-md bg-danger-soft px-3 py-2.5 text-body-md text-destructive">
         Could not save the claim. Check the amount and try again.
       </p>
-      <p className="rounded-md bg-success-soft px-3 py-2.5 text-[13px] text-success">
+      <p className="rounded-md bg-success-soft px-3 py-2.5 text-body-md text-success">
         Status changed to Approved.
       </p>
     </div>
