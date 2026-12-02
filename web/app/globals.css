@@ -46,6 +46,7 @@
   --color-surface-subtle: var(--surface-subtle);
   --color-hairline-row: var(--hairline-row);
   --color-hairline-control: var(--hairline-control);
+  --color-hairline-strong: var(--hairline-strong);
   --color-danger: var(--destructive);
   --color-danger-soft: var(--danger-soft);
   --color-danger-border: var(--danger-border);
@@ -68,6 +69,56 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Responsive type: size from :root (changes at 48rem), fixed line height
+     and tracking. Gives text-display-lg, text-display-md, text-stat, text-body-lg. */
+  --text-display-lg: var(--display-lg);
+  --text-display-lg--line-height: 1.06;
+  --text-display-lg--letter-spacing: -0.025em;
+  --text-display-md: var(--display-md);
+  --text-display-md--line-height: 1.08;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-stat: var(--stat);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.02em;
+  --text-body-lg: var(--body-lg);
+  --text-body-lg--line-height: 1.6;
+
+  /* Fixed type: same size at every width. Family and case are separate
+     classes (font-heading / font-mono, uppercase); see DESIGN.md. */
+  --text-display-xl: 3.75rem; /* 60px */
+  --text-display-xl--line-height: 1.04;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-heading-lg: 1.75rem; /* 28px */
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--letter-spacing: -0.015em;
+  --text-body-md: 0.875rem; /* 14px */
+  --text-body-md--line-height: 1.5;
+  --text-body-strong: 0.875rem; /* 14px */
+  --text-body-strong--line-height: 1.5;
+  --text-body-strong--font-weight: 500;
+  --text-label: 0.8125rem; /* 13px */
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1.5;
+  --text-mono-data: 0.8125rem; /* 13px */
+  --text-mono-data--line-height: 1.4;
+  --text-label-mono: 0.6875rem; /* 11px */
+  --text-label-mono--line-height: 1.2;
+  --text-label-mono--letter-spacing: 0.08em;
+  --text-label-mono--font-weight: 500;
+  --text-pill: 0.6875rem; /* 11px */
+  --text-pill--line-height: 1.2;
+  --text-pill--letter-spacing: 0.06em;
+  --text-pill--font-weight: 500;
+
+  /* Page layout: px-page-x, py-page-y, gap-section / space-y-section, max-w-page */
+  --spacing-page-x: var(--page-x);
+  --spacing-page-y: var(--page-y);
+  --spacing-section: var(--section);
+  /* 1200px of content; page-x sits outside it (use with box-content) */
+  --container-page: 75rem;
 }
 
 /* Values come from DESIGN.md (repo root). Change DESIGN.md first. */
@@ -99,6 +150,8 @@
   --hairline-row: rgba(0, 0, 0, 0.04);
   /* secondary button border, decorative */
   --hairline-control: rgba(0, 0, 0, 0.12);
+  /* active segment border (Level 2), decorative */
+  --hairline-strong: rgba(0, 0, 0, 0.08);
   --danger-soft: #f7e3e0;
   --danger-border: rgba(154, 59, 53, 0.35);
   --success: #3a6650;
@@ -114,6 +167,16 @@
   --status-rejected: #f7e3e0;
   --status-rejected-foreground: #9a3b35;
 
+  /* Responsive type and page layout: mobile values here, desktop values in
+     the @media below */
+  --display-lg: 2.25rem; /* 36px */
+  --display-md: 2rem; /* 32px */
+  --stat: 2rem; /* 32px */
+  --body-lg: 1rem; /* 16px */
+  --page-x: 1.25rem; /* 20px */
+  --page-y: 2rem; /* 32px */
+  --section: 1.5rem; /* 24px */
+
   /* Not in DESIGN.md; kept for shadcn components */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -128,6 +191,20 @@
   --sidebar-accent-foreground: #101011;
   --sidebar-border: rgba(0, 0, 0, 0.06);
   --sidebar-ring: #5f6ad2;
+}
+
+/* 48rem = Tailwind's --breakpoint-md (the md: variant). Media queries can't
+   read CSS variables, so keep this number in step with it. */
+@media (width >= 48rem) {
+  :root {
+    --display-lg: 3.25rem; /* 52px */
+    --display-md: 3rem; /* 48px */
+    --stat: 2.5rem; /* 40px */
+    --body-lg: 1.0625rem; /* 17px */
+    --page-x: 1.5rem; /* 24px */
+    --page-y: 3.5rem; /* 56px */
+    --section: 2rem; /* 32px */
+  }
 }
 
 @layer base {
