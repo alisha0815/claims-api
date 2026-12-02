@@ -13,7 +13,8 @@ One indigo (`{colors.primary}`) carries action: it fills the main button of an a
 
 - Light theme only. Page `{colors.canvas}`, cards `{colors.surface}`, borders are hairlines, not lines you notice.
 - Serif (`{typography.display-*}`) only for page titles, section titles and big numbers. All UI text is sans.
-- Mono uppercase "eyebrow" labels above titles (`GET /API/CLAIMS`, `CLAIM #7`), and mono for IDs, policy numbers, dates and amounts.
+- Mono for IDs, policy numbers, dates and amounts, and for small uppercase card labels and table headers.
+- Screens never show API paths or HTTP methods (`GET /api/claims`); they are for developers, not for customers or handlers.
 - Money and numbers use tabular figures (`tnum`) so columns line up.
 - Claim status is always colour + icon + text, never colour alone.
 - Flat surfaces: one very soft card shadow, no gradients.
@@ -68,7 +69,7 @@ Each status has a background, a text/icon colour and a Lucide icon. All icons si
 
 - **Serif — Source Serif 4** (Google Fonts), weight 400: page titles, section titles, big numbers.
 - **Sans — Inter** (Google Fonts), weights 400 / 500 / 600: all UI text.
-- **Mono — IBM Plex Mono** (Google Fonts), weights 400 / 500: eyebrow labels, IDs, policy numbers, dates, amounts, HTTP methods and paths.
+- **Mono — IBM Plex Mono** (Google Fonts), weights 400 / 500: card labels, table headers, IDs, policy numbers, dates, amounts.
 
 Loaded with `next/font/google` and exposed as `--font-source-serif`, `--font-inter`, `--font-plex-mono`; Tailwind maps them to `font-serif`, `font-sans`, `font-mono`, and `font-heading` = serif.
 
@@ -87,17 +88,16 @@ Loaded with `next/font/google` and exposed as `--font-source-serif`, `--font-int
 | `{typography.label}`       | sans   | 13px | 500    | 1.4         | 0              | Form labels (in `{colors.ink-mute}`)                   |
 | `{typography.caption}`     | sans   | 12px | 400    | 1.5         | 0              | Helper text, notes under forms                         |
 | `{typography.mono-data}`   | mono   | 13px | 400    | 1.4         | 0              | IDs, policy numbers, dates, amounts in tables (`tnum`) |
-| `{typography.eyebrow}`     | mono   | 12px | 500    | 1.2         | 0.08em         | Uppercase label above a page title                     |
-| `{typography.eyebrow-sm}`  | mono   | 11px | 500    | 1.2         | 0.08em         | Uppercase card labels, table headers                   |
+| `{typography.label-mono}`  | mono   | 11px | 500    | 1.2         | 0.08em         | Uppercase card labels, table headers                   |
 | `{typography.pill}`        | mono   | 11px | 500    | 1.2         | 0.06em         | Status pill text                                       |
 
 ### Principles
 
 - **Serif is for titles and numbers only.** Never for buttons, labels or table text.
-- **Mono marks data.** If it is an identifier, a date, an amount or an API path, it is mono.
+- **Mono marks data.** If it is an identifier, a date or an amount, it is mono.
 - **Tabular figures for money.** Every amount, count and ID column uses `font-variant-numeric: tabular-nums`.
 - **Money format.** Norwegian grouping with a space and the currency after: `2 500 NOK` (`toLocaleString("nb-NO")`).
-- **Eyebrows are uppercase in CSS** (`text-transform: uppercase`), written in normal case in the markup.
+- **Mono labels are uppercase in CSS** (`text-transform: uppercase`), written in normal case in the markup.
 
 ## Layout
 
@@ -105,7 +105,7 @@ Loaded with `next/font/google` and exposed as `--font-source-serif`, `--font-int
 
 - **Base unit:** 8px, with 4px and 12px for fine work.
 - **Tokens:** `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.lg}` 16px · `{spacing.xl}` 24px · `{spacing.xxl}` 32px · `{spacing.3xl}` 40px · `{spacing.4xl}` 56px.
-- **Page padding:** `{spacing.4xl}` top, `{spacing.xl}` sides (56px 24px).
+- **Page padding:** `{spacing.4xl}` top, `{spacing.xl}` sides (56px 24px). Mobile: `{spacing.xxl}` top, 20px sides (32px 20px).
 - **Gap between page sections:** `{spacing.xxl}` (32px).
 - **Card padding:** `{spacing.xxl}` (32px) on main cards, `{spacing.xl}` (24px) on summary and side cards.
 - **Form fields:** `{spacing.lg}` (16px) between fields, 6px between a label and its input.
@@ -208,7 +208,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 **`card-stat`** — summary numbers.
 
-- `card` with padding `20px 24px`: `{typography.eyebrow-sm}` label in `{colors.ink-mute}`, then the number in `{typography.stat}`.
+- `card` with padding `20px 24px`: `{typography.label-mono}` label in `{colors.ink-mute}`, then the number in `{typography.stat}`.
 
 **`panel-muted`** — notes and the request log.
 
@@ -229,10 +229,13 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 - Background `{colors.surface}`, bottom 1px `{colors.hairline}`, padding `14px 24px` inside the 1200px container.
 - Left: "Claims desk" in serif 24px, then nav links in 14px (active: `{colors.ink}` 500, others `{colors.ink-mute}`). Right: signed-in user and role pill.
+- Mobile (< 768px): nav links and the user move into a hamburger menu (`button-ghost`, 44×44, `aria-expanded`) on the right; only "Claims desk" and the menu button stay in the bar.
 
 **`page-header`**
 
-- `{typography.eyebrow}` in `{colors.ink-mute}` → title in `{typography.display-lg}` → optional intro in `{typography.body-lg}` `{colors.ink-mute}`. Gap 12px. A primary button may sit on the right, aligned to the bottom.
+- Title in `{typography.display-lg}` → optional description in `{typography.body-lg}` `{colors.ink-mute}`. Gap 12px.
+- An optional primary button sits on the right, aligned to the bottom of the text. On mobile it drops below the description.
+- No label above the title.
 
 **`filter-segmented`** — status filter (All, Received, InReview, Approved, Rejected).
 
@@ -244,7 +247,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 **`data-table`** — claims lists.
 
-- Header row: `{typography.eyebrow-sm}` in `{colors.ink-mute}`, bottom 1px `{colors.hairline}`, padding `0 12px 10px`.
+- Header row: `{typography.label-mono}` in `{colors.ink-mute}`, bottom 1px `{colors.hairline}`, padding `0 12px 10px`.
 - Rows: min-height 56px, padding `0 12px`, bottom 1px `{colors.hairline-row}`, `{typography.body-md}`.
 - ID, policy and date cells: `{typography.mono-data}` in `{colors.ink-mute}`. Amount: `{typography.mono-data}` in `{colors.ink}`, right-aligned, `tnum`.
 - Selected or current row: background `{colors.primary-soft}`.
@@ -257,7 +260,7 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 - Use one `button-primary` per card or area; everything else is secondary or danger.
 - Show status as colour + icon + text (`status-pill`).
 - Use tabular figures and the `2 500 NOK` format for every amount.
-- Use mono for IDs, policy numbers, dates, amounts and API labels.
+- Use mono for IDs, policy numbers, dates and amounts.
 - Keep touch targets at least 44px high.
 - Check contrast: at least 4.5:1 for body text, 3:1 for large text, input borders and focus rings. Borders on buttons with a text label, cards and dividers are decorative and are exempt.
 
@@ -268,23 +271,24 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 - Don't use the serif for UI text, buttons or table cells.
 - Don't add gradients, emoji or new accent colours.
 - Don't tell statuses apart by colour alone.
+- Don't show API paths or HTTP methods (`GET /api/claims`) on screens.
 - Don't add a dark theme without adding its tokens here first.
 
 ## Responsive Behavior
 
 ### Breakpoints
 
-| Name    | Width      | Key Changes                                                           |
-| ------- | ---------- | --------------------------------------------------------------------- |
-| Desktop | ≥ 1024px   | 1200px container; main + side columns side by side                    |
-| Tablet  | 768–1023px | Side panel drops below the main card                                  |
-| Mobile  | < 768px    | One column; display titles step down (52 → 36px); summary cards stack |
+| Name    | Width      | Key Changes                                                                                                  |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| Desktop | ≥ 1024px   | 1200px container; main + side columns side by side                                                           |
+| Tablet  | 768–1023px | Side panel drops below the main card                                                                         |
+| Mobile  | < 768px    | One column; hamburger nav; page padding 32px 20px; display titles step down (52 → 36px); summary cards stack |
 
 ### Collapsing Strategy
 
 - Layout rows use `flex-wrap: wrap`, so columns stack without extra breakpoints.
 - Tables keep their columns and scroll sideways inside an `overflow-x: auto` box (min-width 720px).
-- The segmented filter wraps onto two lines when needed.
+- The segmented filter stays on one line and scrolls sideways (`overflow-x: auto`) instead of wrapping onto two lines.
 - Buttons and inputs keep their 44px height on every screen size.
 
 ## Iteration Guide
