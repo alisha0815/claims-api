@@ -163,7 +163,7 @@ Requires the .NET 10 SDK, Docker and the `dotnet-ef` tool.
 
 ## Frontend (`web/`)
 
-Next.js app deployed on Vercel: https://claims-desk.vercel.app
+Next.js app deployed on Vercel: https://claims-desk-alisha0815s-projects.vercel.app
 
 - Pull request → Preview deployment (uses the QA API)
 - Merge to `main` → Staged production build (not live yet)
