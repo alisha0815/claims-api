@@ -357,7 +357,7 @@ The size lives in a `:root` variable that changes at 48rem (768px); `@theme inli
 | `{spacing.section}`         | `--section`      | `gap-section`, `space-y-section`  |
 | `{container.page}` (1200px) | — (fixed)        | `max-w-page` (with `box-content`) |
 
-The `text-*` classes set size, line height and letter spacing together, but not the font family: add `font-heading` for the serif tokens. Only `h1`–`h3` get `font-heading` by default, so a `<p className="text-stat">` without it renders in Inter.
+The `text-*` classes set size, line height and letter spacing together, but not the font family: add `font-heading` for the serif tokens. Headings (`h1`–`h6`) get `font-heading` by default, so a `<p className="text-stat">` without it renders in Inter.
 
 ### Fixed type tokens → Tailwind classes (`web/app/globals.css`)
 
@@ -388,6 +388,7 @@ When adding a new token, update the `cn` configuration in `web/lib/utils.ts` (`c
 | `--text-*`          | `theme.text`       |
 | `--spacing-*`       | `theme.spacing`    |
 | `--container-*`     | `theme.container`  |
+| `--shadow-*`        | `theme.shadow`     |
 
 **Examples:**
 
