@@ -209,7 +209,8 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 
 **`focus-ring`** — every focusable element (buttons, inputs, links, filter items).
 
-- 2px `{colors.primary}` at full opacity, 2px offset. Never a translucent ring: at 50% opacity it drops to about 2:1.
+- Buttons, links and filter items: 2px `{colors.primary}` at full opacity, 2px offset. Never a translucent ring: at 50% opacity it drops to about 2:1.
+- Inputs: primary border plus the soft shadcn ring; the solid border carries the contrast.
 - Read-only: background `{colors.surface-muted}`, 1px `{colors.hairline}` border, mono for IDs.
 
 **`field-error`** — validation message under a field.
