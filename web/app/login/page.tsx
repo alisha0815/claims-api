@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const LoginPage = () => {
   return (
-    <div className="mx-auto box-content grid max-w-page gap-section px-page-x lg:grid-cols-[1fr_420px] lg:gap-14">
+    <div className="grid gap-section lg:grid-cols-[1fr_420px] lg:gap-14">
       <div className="flex flex-col gap-4 lg:pt-6">
         <h1 className="text-display-lg">Something went wrong on your trip?</h1>
         <p className="text-body-lg text-muted-foreground">
