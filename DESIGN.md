@@ -83,7 +83,7 @@ Loaded with `next/font/google` and exposed as `--font-source-serif`, `--font-int
 | `{typography.display-md}`  | serif  | 48px           | 32px           | 400    | 1.08        | -0.025em       | Claim title, big claimed amount                        |
 | `{typography.stat}`        | serif  | 40px           | 32px           | 400    | 1.0         | -0.02em        | Summary card numbers (`tnum`)                          |
 | `{typography.heading-lg}`  | serif  | 28px           | —              | 400    | 1.2         | -0.015em       | Section title on a card ("Details", "Status")          |
-| `{typography.heading-md}`  | serif  | 24px           | —              | 400    | 1.25        | -0.01em        | Smaller heading below heading-lg                       |
+| `{typography.heading-md}`  | serif  | 24px           | —              | 400    | 1.25        | -0.01em        | Brand name in `nav-top` ("Claims desk")                |
 | `{typography.body-lg}`     | sans   | 17px           | 16px           | 400    | 1.6         | 0              | Page intro text                                        |
 | `{typography.body-md}`     | sans   | 14px           | —              | 400    | 1.5         | 0              | Default UI text, inputs, table cells                   |
 | `{typography.body-strong}` | sans   | 14px           | —              | 500    | 1.5         | 0              | Buttons, active nav, emphasis                          |
