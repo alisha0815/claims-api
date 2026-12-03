@@ -9,6 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export const metadata: Metadata = {
   title: "Components",
@@ -31,6 +38,42 @@ const ComponentsPage = () => {
         </CardHeader>
         <CardContent>Form fields will go here.</CardContent>
       </Card>
+
+      <h2 className="py-5 text-center text-heading-lg">Input</h2>
+      <div className="mx-auto flex max-w-sm flex-col gap-4">
+        <Field>
+          <FieldLabel htmlFor="input-default">Default</FieldLabel>
+          <Input
+            id="input-default"
+            placeholder="POL-12345"
+            aria-describedby="input-default-hint"
+          />
+          <FieldDescription id="input-default-hint">
+            Hint text goes here.
+          </FieldDescription>
+        </Field>
+
+        <Field>
+          <FieldLabel htmlFor="input-focus">Focus (autoFocus · Tab)</FieldLabel>
+          <Input id="input-focus" autoFocus />
+        </Field>
+
+        <Field data-invalid>
+          <FieldLabel htmlFor="input-error">Error</FieldLabel>
+          <Input
+            id="input-error"
+            defaultValue="abc"
+            aria-invalid
+            aria-describedby="input-error-message"
+          />
+          <FieldError id="input-error-message">Enter an amount.</FieldError>
+        </Field>
+
+        <Field data-disabled>
+          <FieldLabel htmlFor="input-disabled">Disabled</FieldLabel>
+          <Input id="input-disabled" defaultValue="Locked" disabled />
+        </Field>
+      </div>
     </main>
   );
 };
