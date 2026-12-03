@@ -254,6 +254,8 @@ All buttons: height 44px, padding `0 18px`, `{rounded.sm}`, `{typography.body-st
 - The nav has its own spacing: it keeps 24px sides on every screen size and does not use `{spacing.page-x}`. On mobile (< 768px) this puts the nav content 4px further in than the page content (24px vs 20px). This is intended.
 - Left: "Claims desk" in serif 24px, then nav links in 14px (active: `{colors.ink}` 500, others `{colors.ink-mute}`). Right: signed-in user and role pill.
 - Mobile (< 768px): nav links and the user move into a hamburger menu (`button-ghost`, 44×44, `aria-expanded`) on the right; only "Claims desk" and the menu button stay in the bar.
+- A shared `AppHeader` component comes with the first signed-in layout (nav links and user); until then, the login layout writes its header inline. `AppHeader` owns the bar and the "Claims desk" brand, and takes the right side (nav links, user, role pill) as children; the login layout passes none.
+- In `AppHeader`, "Claims desk" is a `<Link href="/">`: `/` sends each role to its first screen. Until then it stays plain text.
 
 **`page-header`**
 
