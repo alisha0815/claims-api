@@ -12,6 +12,7 @@ export const cn = createCn({
         "display-md",
         "stat",
         "heading-lg",
+        "heading-md",
         "body-lg",
         "body-md",
         "body-strong",
