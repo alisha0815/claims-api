@@ -92,6 +92,9 @@
   --text-heading-lg: 1.75rem; /* 28px */
   --text-heading-lg--line-height: 1.2;
   --text-heading-lg--letter-spacing: -0.015em;
+  --text-heading-md: 1.5rem; /* 24px */
+  --text-heading-md--line-height: 1.25;
+  --text-heading-md--letter-spacing: -0.01em;
   --text-body-md: 0.875rem; /* 14px */
   --text-body-md--line-height: 1.5;
   --text-body-strong: 0.875rem; /* 14px */

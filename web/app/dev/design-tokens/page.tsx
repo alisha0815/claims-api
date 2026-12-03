@@ -595,6 +595,17 @@ export default function DesignTokensPage() {
                   Details
                 </TypeSample>
                 <TypeSample
+                  token="heading-md"
+                  className="text-heading-md"
+                  sampleClassName="font-heading"
+                  family="Source Serif 4"
+                  expected={{ mobile: 24, desktop: 24 }}
+                  lineHeight={1.25}
+                  letterSpacing={-0.01}
+                >
+                  Sign in
+                </TypeSample>
+                <TypeSample
                   token="body-md"
                   className="text-body-md"
                   family="Inter"
