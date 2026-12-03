@@ -81,7 +81,7 @@ const ComponentsPage = () => {
       <div className="mx-auto flex max-w-sm flex-col gap-4">
         <Alert variant={"success"}>
           <AlertDescription>
-            Hadler created! You can sign in now!
+            Handler created! You can sign in now!
           </AlertDescription>
         </Alert>
 
