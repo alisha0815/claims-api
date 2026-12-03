@@ -32,7 +32,7 @@ const ComponentsPage = () => {
       <ButtonShowcase />
       <div className="mx-auto flex max-w-sm flex-col gap-4">
         <h2 className="py-5 text-center text-heading-lg">Card</h2>
-        <Card className="w-full max-w-sm">
+        <Card className="w-full">
           <CardHeader>
             <CardTitle>Sign in</CardTitle>
             <CardDescription>Use your demo account.</CardDescription>
@@ -79,13 +79,13 @@ const ComponentsPage = () => {
 
       <h2 className="py-5 text-center text-heading-lg">Alert</h2>
       <div className="mx-auto flex max-w-sm flex-col gap-4">
-        <Alert variant={"success"}>
+        <Alert variant="success">
           <AlertDescription>
             Handler created! You can sign in now!
           </AlertDescription>
         </Alert>
 
-        <Alert variant={"destructive"}>
+        <Alert variant="destructive">
           <AlertDescription>
             This handler was changed by someone else.
           </AlertDescription>
