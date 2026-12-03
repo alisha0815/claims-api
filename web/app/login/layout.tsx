@@ -1,0 +1,14 @@
+const LoginLayout = ({ children }: LayoutProps<"/login">) => {
+  return (
+    <>
+      <header className="border-b bg-card">
+        <div className="mx-auto box-content max-w-page px-6 py-3.5">
+          <span className="font-heading text-heading-md">Claims desk</span>
+        </div>
+      </header>
+      <main className="py-page-y">{children}</main>
+    </>
+  );
+};
+
+export default LoginLayout;
