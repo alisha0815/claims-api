@@ -6,7 +6,11 @@ const LoginLayout = ({ children }: LayoutProps<"/login">) => {
           <span className="font-heading text-heading-md">Claims desk</span>
         </div>
       </header>
-      <main className="py-page-y">{children}</main>
+      <main className="py-page-y">
+        <div className="mx-auto box-content max-w-page px-page-x">
+          {children}
+        </div>
+      </main>
     </>
   );
 };
