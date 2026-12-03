@@ -21,10 +21,12 @@ const LoginPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Sign in</CardTitle>
+          <CardTitle>
+            <h2 id="sign-in-title">Sign in</h2>
+          </CardTitle>
         </CardHeader>
         <CardContent>
-          <form>
+          <form aria-labelledby="sign-in-title">
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="username">Username</FieldLabel>
