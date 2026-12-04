@@ -37,9 +37,9 @@ export const login = async (
 
   const { username } = parsed.data;
 
-  const baseUrl = getApiBaseUrl();
-
   try {
+    const baseUrl = getApiBaseUrl();
+
     const response = await fetch(`${baseUrl}/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -62,7 +62,7 @@ export const login = async (
       };
     }
   } catch (error) {
-    console.error("Login API unreachable:", error);
+    console.error("Login request failed:", error);
     return {
       error: "Something went wrong. Try again in a moment.",
       username,
