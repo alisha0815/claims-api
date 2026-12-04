@@ -1,5 +1,6 @@
 "use server";
 
+import { getApiBaseUrl } from "@/lib/config";
 import { z } from "zod";
 
 const loginSchema = z.object({
@@ -32,6 +33,21 @@ export const login = async (
       username: String(usernameInput ?? ""),
     };
   }
+
+  const baseUrl = getApiBaseUrl();
+
+  const response = await fetch(`${baseUrl}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(parsed.data),
+    cache: "no-store",
+  });
+
+  console.log({ response });
+
+  console.log(response.status);
+
+  console.log(await response.json());
 
   return { username: parsed.data.username };
 };
