@@ -10,6 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useActionState } from "react";
 import { login, type LoginState } from "../actions";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const initialState: LoginState = { username: "" };
 
@@ -23,6 +24,12 @@ export const LoginForm = () => {
   return (
     <form action={formAction} aria-labelledby="sign-in-title" noValidate>
       <FieldGroup>
+        {state.error && (
+          <Alert variant="destructive">
+            <AlertDescription>{state.error}</AlertDescription>
+          </Alert>
+        )}
+
         <Field>
           <FieldLabel htmlFor="username">Username</FieldLabel>
           <Input
