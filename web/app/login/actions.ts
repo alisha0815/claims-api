@@ -1,5 +1,6 @@
 "use server";
 
+import { getApiBaseUrl } from "@/lib/config";
 import { z } from "zod";
 
 const loginSchema = z.object({
@@ -12,6 +13,7 @@ type LoginInput = z.infer<typeof loginSchema>;
 export type LoginState = {
   fieldErrors?: Partial<Record<keyof LoginInput, string[]>>;
   username: string;
+  error?: string;
 };
 
 export const login = async (
@@ -33,5 +35,39 @@ export const login = async (
     };
   }
 
-  return { username: parsed.data.username };
+  const { username } = parsed.data;
+
+  try {
+    const baseUrl = getApiBaseUrl();
+
+    const response = await fetch(`${baseUrl}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(parsed.data),
+      cache: "no-store",
+    });
+
+    if (response.status === 401) {
+      return {
+        error: "Username or password is wrong. Try again.",
+        username,
+      };
+    }
+
+    if (!response.ok) {
+      console.error("Login API failed:", response.status);
+      return {
+        error: "Something went wrong. Try again.",
+        username,
+      };
+    }
+  } catch (error) {
+    console.error("Login request failed:", error);
+    return {
+      error: "Something went wrong. Try again.",
+      username,
+    };
+  }
+
+  return { username };
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -23,6 +24,12 @@ export const LoginForm = () => {
   return (
     <form action={formAction} aria-labelledby="sign-in-title" noValidate>
       <FieldGroup>
+        {state.error && (
+          <Alert variant="destructive">
+            <AlertDescription>{state.error}</AlertDescription>
+          </Alert>
+        )}
+
         <Field>
           <FieldLabel htmlFor="username">Username</FieldLabel>
           <Input
