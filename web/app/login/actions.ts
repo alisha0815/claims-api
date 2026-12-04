@@ -13,6 +13,7 @@ type LoginInput = z.infer<typeof loginSchema>;
 export type LoginState = {
   fieldErrors?: Partial<Record<keyof LoginInput, string[]>>;
   username: string;
+  error?: string;
 };
 
 export const login = async (
@@ -34,20 +35,39 @@ export const login = async (
     };
   }
 
+  const { username } = parsed.data;
+
   const baseUrl = getApiBaseUrl();
 
-  const response = await fetch(`${baseUrl}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(parsed.data),
-    cache: "no-store",
-  });
+  try {
+    const response = await fetch(`${baseUrl}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(parsed.data),
+      cache: "no-store",
+    });
 
-  console.log({ response });
+    if (response.status === 401) {
+      return {
+        error: "Username or password is wrong. Try again.",
+        username,
+      };
+    }
 
-  console.log(response.status);
+    if (!response.ok) {
+      console.error("Login API failed:", response.status);
+      return {
+        error: "Something went wrong. Try again in a moment.",
+        username,
+      };
+    }
+  } catch (error) {
+    console.error("Login API unreachable:", error);
+    return {
+      error: "Something went wrong. Try again in a moment.",
+      username,
+    };
+  }
 
-  console.log(await response.json());
-
-  return { username: parsed.data.username };
+  return { username };
 };
