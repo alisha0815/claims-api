@@ -57,14 +57,14 @@ export const login = async (
     if (!response.ok) {
       console.error("Login API failed:", response.status);
       return {
-        error: "Something went wrong. Try again in a moment.",
+        error: "Something went wrong. Try again.",
         username,
       };
     }
   } catch (error) {
     console.error("Login request failed:", error);
     return {
-      error: "Something went wrong. Try again in a moment.",
+      error: "Something went wrong. Try again.",
       username,
     };
   }
