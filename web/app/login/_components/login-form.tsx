@@ -20,7 +20,6 @@ export const LoginForm = () => {
 
   const passwordFieldError = state.fieldErrors?.password?.[0];
 
-  console.log({ state });
   return (
     <form action={formAction} aria-labelledby="sign-in-title" noValidate>
       <FieldGroup>
