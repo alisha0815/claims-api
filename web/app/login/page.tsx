@@ -1,8 +1,7 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+
 import type { Metadata } from "next";
+import { LoginForm } from "./_components/login-form";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -26,34 +25,7 @@ const LoginPage = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <form aria-labelledby="sign-in-title">
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="username">Username</FieldLabel>
-                <Input
-                  id="username"
-                  name="username"
-                  autoComplete="username"
-                  autoFocus
-                  required
-                />
-              </Field>
-
-              <Field>
-                <FieldLabel htmlFor="password">Password</FieldLabel>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                />
-              </Field>
-              <Button type="button" className="w-full">
-                Sign in
-              </Button>
-            </FieldGroup>
-          </form>
+          <LoginForm />
         </CardContent>
       </Card>
     </div>
