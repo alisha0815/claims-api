@@ -10,6 +10,13 @@ type SessionTokens = {
 // Keep in sync with Jwt:RefreshTokenDays in ClaimsApi/appsettings.json
 const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60;
 
+const baseCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  path: "/",
+} as const;
+
 export const createSession = async ({
   accessToken,
   expiresAt,
@@ -17,12 +24,12 @@ export const createSession = async ({
 }: SessionTokens) => {
   const cookieStore = await cookies();
   cookieStore.set("access_token", accessToken, {
-    httpOnly: true,
+    ...baseCookieOptions,
     expires: expiresAt,
   });
 
   cookieStore.set("refresh_token", refreshToken, {
-    httpOnly: true,
+    ...baseCookieOptions,
     maxAge: REFRESH_TOKEN_MAX_AGE,
   });
 };
