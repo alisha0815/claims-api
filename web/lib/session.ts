@@ -28,7 +28,8 @@ export const createSession = async ({
   const cookieStore = await cookies();
   cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
     ...baseCookieOptions,
-    expires: expiresAt,
+    // Relative maxAge, so the browser's clock does not decide when it expires
+    maxAge: Math.max(0, Math.floor((expiresAt.getTime() - Date.now()) / 1000)),
   });
 
   cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
