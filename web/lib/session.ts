@@ -37,3 +37,10 @@ export const createSession = async ({
     maxAge: REFRESH_TOKEN_MAX_AGE,
   });
 };
+
+export const deleteSession = async () => {
+  const cookieStore = await cookies();
+
+  cookieStore.delete(REFRESH_TOKEN_COOKIE);
+  cookieStore.delete(ACCESS_TOKEN_COOKIE);
+};
