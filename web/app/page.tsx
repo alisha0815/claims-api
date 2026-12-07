@@ -1,5 +1,6 @@
 import { getCurrentUser } from "@/lib/auth";
 import { Suspense } from "react";
+import { logout } from "./actions/auth";
 
 export default function Home() {
   return (
@@ -16,5 +17,19 @@ export default function Home() {
 const SessionStatus = async () => {
   const user = await getCurrentUser();
 
-  return <pre>{user ? `logged in: ${user.username}` : "not logged in"}</pre>;
+  if (!user) {
+    return <pre>not logged in</pre>;
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <pre>logged in: {user.username}</pre>
+      <pre>userId: {user.id}</pre>
+      <form action={logout}>
+        <button type="submit" className="underline">
+          Log out
+        </button>
+      </form>
+    </div>
+  );
 };
