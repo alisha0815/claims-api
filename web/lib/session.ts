@@ -17,18 +17,21 @@ const baseCookieOptions = {
   path: "/",
 } as const;
 
+const ACCESS_TOKEN_COOKIE = "access_token";
+const REFRESH_TOKEN_COOKIE = "refresh_token";
+
 export const createSession = async ({
   accessToken,
   expiresAt,
   refreshToken,
 }: SessionTokens) => {
   const cookieStore = await cookies();
-  cookieStore.set("access_token", accessToken, {
+  cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
     ...baseCookieOptions,
     expires: expiresAt,
   });
 
-  cookieStore.set("refresh_token", refreshToken, {
+  cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
     ...baseCookieOptions,
     maxAge: REFRESH_TOKEN_MAX_AGE,
   });
