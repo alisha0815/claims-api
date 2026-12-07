@@ -1,7 +1,18 @@
 import { cookies } from "next/headers";
 import "server-only";
 
-export const createSession = async (accessToken: string) => {
+type SessionTokens = {
+  accessToken: string;
+  expiresAt: Date;
+};
+
+export const createSession = async ({
+  accessToken,
+  expiresAt,
+}: SessionTokens) => {
   const cookieStore = await cookies();
-  cookieStore.set("access_token", accessToken, { httpOnly: true });
+  cookieStore.set("access_token", accessToken, {
+    httpOnly: true,
+    expires: expiresAt,
+  });
 };

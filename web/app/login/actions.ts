@@ -13,6 +13,7 @@ type LoginInput = z.infer<typeof loginSchema>;
 
 const loginResponseSchema = z.object({
   accessToken: z.string().min(1),
+  expiresAt: z.iso.datetime({ offset: true }),
 });
 
 export type LoginState = {
@@ -80,7 +81,9 @@ export const login = async (
       };
     }
 
-    await createSession(parsedBody.data.accessToken);
+    const { accessToken, expiresAt } = parsedBody.data;
+
+    await createSession({ accessToken, expiresAt: new Date(expiresAt) });
   } catch (error) {
     console.error("Login request failed:", error);
     return {
