@@ -1,6 +1,6 @@
 import { getCurrentUser } from "@/lib/auth";
 import { Suspense } from "react";
-import { logout } from "./login/actions";
+import { logout } from "./actions/auth";
 
 export default function Home() {
   return (
