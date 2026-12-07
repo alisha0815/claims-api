@@ -15,11 +15,7 @@ export const getCurrentUser = async (): Promise<CurrentUser | null> => {
   try {
     const res = await apiFetch("/api/auth/me");
 
-    if (!res) {
-      return null;
-    }
-
-    if (res.status === 401) {
+    if (!res || res.status === 401) {
       return null;
     }
 
