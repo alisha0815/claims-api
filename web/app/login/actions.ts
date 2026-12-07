@@ -2,6 +2,7 @@
 
 import { getApiBaseUrl } from "@/lib/config";
 import { createSession } from "@/lib/session";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 
 const loginSchema = z.object({
@@ -97,5 +98,5 @@ export const login = async (
     };
   }
 
-  return { username };
+  redirect("/");
 };
