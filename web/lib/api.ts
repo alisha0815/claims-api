@@ -3,6 +3,8 @@ import { ACCESS_TOKEN_COOKIE } from "@/lib/session";
 import { cookies } from "next/headers";
 import "server-only";
 
+const API_TIMEOUT_MS = 10_000;
+
 export const apiFetch = async (path: `/${string}`, init: RequestInit = {}) => {
   const cookieStore = await cookies();
 
@@ -20,5 +22,6 @@ export const apiFetch = async (path: `/${string}`, init: RequestInit = {}) => {
   return await fetch(`${baseUrl}${path}`, {
     ...init,
     headers,
+    signal: init.signal ?? AbortSignal.timeout(API_TIMEOUT_MS),
   });
 };
