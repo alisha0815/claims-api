@@ -1,4 +1,10 @@
-import { ACCESS_TOKEN_COOKIE } from "@/lib/session";
+import { getApiBaseUrl } from "@/lib/config";
+import {
+  ACCESS_TOKEN_COOKIE,
+  baseCookieOptions,
+  REFRESH_TOKEN_COOKIE,
+  REFRESH_TOKEN_MAX_AGE,
+} from "@/lib/session";
 import { type NextRequest, NextResponse } from "next/server";
 
 const PUBLIC_PATHS = ["/dev", "/auth/signout"];
@@ -10,14 +16,47 @@ const matchPaths = (pathname: string, paths: string[]) => {
   );
 };
 
-export function proxy(request: NextRequest) {
-  const hasSession = request.cookies.has(ACCESS_TOKEN_COOKIE);
+export const proxy = async (request: NextRequest) => {
+  let hasSession = request.cookies.has(ACCESS_TOKEN_COOKIE);
 
   const { pathname, search } = request.nextUrl;
 
   const isLoggedOutOnlyPath = matchPaths(pathname, LOGGED_OUT_ONLY_PATHS);
 
   const isPublicPath = matchPaths(pathname, PUBLIC_PATHS);
+
+  if (isPublicPath) {
+    return NextResponse.next();
+  }
+
+  const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
+
+  let newTokens: {
+    accessToken: string;
+    expiresAt: string;
+    refreshToken: string;
+  } | null = null;
+
+  if (!hasSession && refreshToken) {
+    try {
+      const res = await fetch(`${getApiBaseUrl()}/api/auth/refresh`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refreshToken }),
+        cache: "no-store",
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        hasSession = true;
+
+        request.cookies.set(ACCESS_TOKEN_COOKIE, data.accessToken);
+        newTokens = data;
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   if (isLoggedOutOnlyPath) {
     if (hasSession) {
@@ -26,12 +65,27 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (isPublicPath) {
-    return NextResponse.next();
-  }
-
   if (hasSession) {
-    return NextResponse.next();
+    const response = NextResponse.next({
+      request: { headers: request.headers },
+    });
+
+    if (newTokens) {
+      const remainingSeconds = Math.floor(
+        (new Date(newTokens.expiresAt).getTime() - Date.now()) / 1000,
+      );
+
+      response.cookies.set(ACCESS_TOKEN_COOKIE, newTokens.accessToken, {
+        ...baseCookieOptions,
+        maxAge: Math.max(0, remainingSeconds),
+      });
+
+      response.cookies.set(REFRESH_TOKEN_COOKIE, newTokens.refreshToken, {
+        ...baseCookieOptions,
+        maxAge: REFRESH_TOKEN_MAX_AGE,
+      });
+    }
+    return response;
   }
 
   const loginUrl = new URL("/login", request.url);
@@ -39,7 +93,7 @@ export function proxy(request: NextRequest) {
     loginUrl.searchParams.set("next", pathname + search);
   }
   return NextResponse.redirect(loginUrl);
-}
+};
 
 export const config = {
   matcher: [

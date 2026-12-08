@@ -8,9 +8,9 @@ type SessionTokens = {
 };
 
 // Keep in sync with Jwt:RefreshTokenDays in ClaimsApi/appsettings.json
-const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60;
+export const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60;
 
-const baseCookieOptions = {
+export const baseCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",
