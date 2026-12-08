@@ -9,12 +9,21 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { useActionState } from "react";
+import { Suspense, use, useActionState } from "react";
 import { login, type LoginState } from "../actions";
 
 const initialState: LoginState = { username: "" };
 
-export const LoginForm = () => {
+const NextField = ({ next }: { next: Promise<string | undefined> }) => {
+  const value = use(next);
+
+  if (!value) {
+    return null;
+  }
+  return <input type="hidden" name="next" value={value} />;
+};
+
+export const LoginForm = ({ next }: { next: Promise<string | undefined> }) => {
   const [state, formAction, pending] = useActionState(login, initialState);
 
   const usernameFieldError = state.fieldErrors?.username?.[0];
@@ -29,6 +38,9 @@ export const LoginForm = () => {
             <AlertDescription>{state.error}</AlertDescription>
           </Alert>
         )}
+        <Suspense fallback={null}>
+          <NextField next={next} />
+        </Suspense>
 
         <Field>
           <FieldLabel htmlFor="username">Username</FieldLabel>
