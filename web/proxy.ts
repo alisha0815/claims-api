@@ -52,6 +52,8 @@ export const proxy = async (request: NextRequest) => {
 
         request.cookies.set(ACCESS_TOKEN_COOKIE, data.accessToken);
         newTokens = data;
+
+        console.log({ newTokens });
       }
     } catch (error) {
       console.error(error);
@@ -60,7 +62,24 @@ export const proxy = async (request: NextRequest) => {
 
   if (isLoggedOutOnlyPath) {
     if (hasSession) {
-      return NextResponse.redirect(new URL("/", request.url));
+      const response = NextResponse.redirect(new URL("/", request.url));
+
+      if (newTokens) {
+        const remainingSeconds = Math.floor(
+          (new Date(newTokens.expiresAt).getTime() - Date.now()) / 1000,
+        );
+
+        response.cookies.set(ACCESS_TOKEN_COOKIE, newTokens.accessToken, {
+          ...baseCookieOptions,
+          maxAge: Math.max(0, remainingSeconds),
+        });
+
+        response.cookies.set(REFRESH_TOKEN_COOKIE, newTokens.refreshToken, {
+          ...baseCookieOptions,
+          maxAge: REFRESH_TOKEN_MAX_AGE,
+        });
+      }
+      return response;
     }
     return NextResponse.next();
   }
