@@ -1,6 +1,7 @@
 "use server";
 
 import { getApiBaseUrl } from "@/lib/config";
+import { getSafeRedirectPath } from "@/lib/redirect";
 import { createSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -99,7 +100,7 @@ export const login = async (
   }
 
   const next = formData.get("next");
-  const redirectUrl = typeof next === "string" && next ? next : "/";
+  const redirectUrl = getSafeRedirectPath(next);
 
   redirect(redirectUrl);
 };
