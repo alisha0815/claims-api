@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api";
-import { unstable_rethrow } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import "server-only";
 import { z } from "zod";
 
@@ -16,7 +16,7 @@ export const getCurrentUser = async (): Promise<CurrentUser | null> => {
     const res = await apiFetch("/api/auth/me");
 
     if (!res || res.status === 401) {
-      return null;
+      redirect("/auth/signout");
     }
 
     if (!res.ok) {

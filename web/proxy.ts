@@ -1,7 +1,7 @@
 import { ACCESS_TOKEN_COOKIE } from "@/lib/session";
 import { type NextRequest, NextResponse } from "next/server";
 
-const PUBLIC_PATHS = ["/dev"];
+const PUBLIC_PATHS = ["/dev", "/auth/signout"];
 const LOGGED_OUT_PATHS = ["/login"];
 
 export function proxy(request: NextRequest) {
