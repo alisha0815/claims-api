@@ -13,7 +13,7 @@ const matchPaths = (pathname: string, paths: string[]) => {
 export function proxy(request: NextRequest) {
   const hasSession = request.cookies.has(ACCESS_TOKEN_COOKIE);
 
-  const pathname = request.nextUrl.pathname;
+  const { pathname, search } = request.nextUrl;
 
   const isLoggedOutOnlyPath = matchPaths(pathname, LOGGED_OUT_ONLY_PATHS);
 
@@ -33,7 +33,12 @@ export function proxy(request: NextRequest) {
   if (hasSession) {
     return NextResponse.next();
   }
-  return NextResponse.redirect(new URL("/login", request.url));
+
+  const loginUrl = new URL("/login", request.url);
+  if (pathname !== "/") {
+    loginUrl.searchParams.set("next", pathname + search);
+  }
+  return NextResponse.redirect(loginUrl);
 }
 
 export const config = {
