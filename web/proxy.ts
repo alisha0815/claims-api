@@ -16,6 +16,28 @@ const matchPaths = (pathname: string, paths: string[]) => {
   );
 };
 
+type RefreshedTokens = {
+  accessToken: string;
+  expiresAt: string;
+  refreshToken: string;
+};
+
+const setSessionCookies = (response: NextResponse, tokens: RefreshedTokens) => {
+  const remainingSeconds = Math.floor(
+    (new Date(tokens.expiresAt).getTime() - Date.now()) / 1000,
+  );
+
+  response.cookies.set(ACCESS_TOKEN_COOKIE, tokens.accessToken, {
+    ...baseCookieOptions,
+    maxAge: Math.max(0, remainingSeconds),
+  });
+
+  response.cookies.set(REFRESH_TOKEN_COOKIE, tokens.refreshToken, {
+    ...baseCookieOptions,
+    maxAge: REFRESH_TOKEN_MAX_AGE,
+  });
+};
+
 export const proxy = async (request: NextRequest) => {
   let hasSession = request.cookies.has(ACCESS_TOKEN_COOKIE);
 
@@ -31,11 +53,7 @@ export const proxy = async (request: NextRequest) => {
 
   const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 
-  let newTokens: {
-    accessToken: string;
-    expiresAt: string;
-    refreshToken: string;
-  } | null = null;
+  let newTokens: RefreshedTokens | null = null;
 
   if (!hasSession && refreshToken) {
     try {
@@ -52,8 +70,6 @@ export const proxy = async (request: NextRequest) => {
 
         request.cookies.set(ACCESS_TOKEN_COOKIE, data.accessToken);
         newTokens = data;
-
-        console.log({ newTokens });
       }
     } catch (error) {
       console.error(error);
@@ -65,19 +81,7 @@ export const proxy = async (request: NextRequest) => {
       const response = NextResponse.redirect(new URL("/", request.url));
 
       if (newTokens) {
-        const remainingSeconds = Math.floor(
-          (new Date(newTokens.expiresAt).getTime() - Date.now()) / 1000,
-        );
-
-        response.cookies.set(ACCESS_TOKEN_COOKIE, newTokens.accessToken, {
-          ...baseCookieOptions,
-          maxAge: Math.max(0, remainingSeconds),
-        });
-
-        response.cookies.set(REFRESH_TOKEN_COOKIE, newTokens.refreshToken, {
-          ...baseCookieOptions,
-          maxAge: REFRESH_TOKEN_MAX_AGE,
-        });
+        setSessionCookies(response, newTokens);
       }
       return response;
     }
@@ -90,19 +94,7 @@ export const proxy = async (request: NextRequest) => {
     });
 
     if (newTokens) {
-      const remainingSeconds = Math.floor(
-        (new Date(newTokens.expiresAt).getTime() - Date.now()) / 1000,
-      );
-
-      response.cookies.set(ACCESS_TOKEN_COOKIE, newTokens.accessToken, {
-        ...baseCookieOptions,
-        maxAge: Math.max(0, remainingSeconds),
-      });
-
-      response.cookies.set(REFRESH_TOKEN_COOKIE, newTokens.refreshToken, {
-        ...baseCookieOptions,
-        maxAge: REFRESH_TOKEN_MAX_AGE,
-      });
+      setSessionCookies(response, newTokens);
     }
     return response;
   }
