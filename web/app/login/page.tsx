@@ -7,7 +7,11 @@ export const metadata: Metadata = {
   title: "Sign in",
 };
 
-const LoginPage = () => {
+const LoginPage = ({ searchParams }: PageProps<"/login">) => {
+  const next = searchParams.then(({ next }) =>
+    typeof next === "string" ? next : undefined,
+  );
+
   return (
     <div className="grid gap-section lg:grid-cols-[1fr_420px] lg:gap-14">
       <div className="flex flex-col gap-4 lg:pt-6">
@@ -25,7 +29,7 @@ const LoginPage = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <LoginForm />
+          <LoginForm next={next} />
         </CardContent>
       </Card>
     </div>
