@@ -98,5 +98,8 @@ export const login = async (
     };
   }
 
-  redirect("/");
+  const next = formData.get("next");
+  const redirectUrl = typeof next === "string" && next ? next : "/";
+
+  redirect(redirectUrl);
 };
