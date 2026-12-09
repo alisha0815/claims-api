@@ -1,7 +1,7 @@
-import { deleteSession } from "@/lib/session";
+import { signOut } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 export const GET = async () => {
-  await deleteSession();
+  await signOut();
   redirect("/login");
 };
