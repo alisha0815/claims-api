@@ -77,6 +77,7 @@ export const proxy = async (request: NextRequest) => {
         hasSession = true;
 
         request.cookies.set(ACCESS_TOKEN_COOKIE, data.accessToken);
+        request.cookies.set(REFRESH_TOKEN_COOKIE, data.refreshToken);
         newTokens = data;
       } else if (res.status === 401) {
         refreshRejected = true;
