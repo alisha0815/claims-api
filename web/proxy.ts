@@ -2,6 +2,8 @@ import { API_TIMEOUT_MS } from "@/lib/api";
 import { getApiBaseUrl } from "@/lib/config";
 import {
   ACCESS_TOKEN_COOKIE,
+  type AuthTokensResponse,
+  authTokensResponseSchema,
   baseCookieOptions,
   REFRESH_TOKEN_COOKIE,
   REFRESH_TOKEN_MAX_AGE,
@@ -17,13 +19,10 @@ const matchPaths = (pathname: string, paths: string[]) => {
   );
 };
 
-type RefreshedTokens = {
-  accessToken: string;
-  expiresAt: string;
-  refreshToken: string;
-};
-
-const setSessionCookies = (response: NextResponse, tokens: RefreshedTokens) => {
+const setSessionCookies = (
+  response: NextResponse,
+  tokens: AuthTokensResponse,
+) => {
   const remainingSeconds = Math.floor(
     (new Date(tokens.expiresAt).getTime() - Date.now()) / 1000,
   );
@@ -59,7 +58,7 @@ export const proxy = async (request: NextRequest) => {
 
   const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 
-  let newTokens: RefreshedTokens | null = null;
+  let newTokens: AuthTokensResponse | null = null;
   let refreshRejected = false;
 
   if (!hasSession && refreshToken) {
@@ -73,7 +72,7 @@ export const proxy = async (request: NextRequest) => {
       });
 
       if (res.ok) {
-        const data = await res.json();
+        const data = authTokensResponseSchema.parse(await res.json());
         hasSession = true;
 
         request.cookies.set(ACCESS_TOKEN_COOKIE, data.accessToken);
@@ -83,7 +82,7 @@ export const proxy = async (request: NextRequest) => {
         refreshRejected = true;
       }
     } catch (error) {
-      console.error(error);
+      console.error("Token refresh failed:", error);
     }
   }
 
