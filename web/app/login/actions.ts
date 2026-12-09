@@ -2,7 +2,7 @@
 
 import { getApiBaseUrl } from "@/lib/config";
 import { getSafeRedirectPath } from "@/lib/redirect";
-import { createSession } from "@/lib/session";
+import { authTokensResponseSchema, createSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -12,12 +12,6 @@ const loginSchema = z.object({
 });
 
 type LoginInput = z.infer<typeof loginSchema>;
-
-const loginResponseSchema = z.object({
-  accessToken: z.string().min(1),
-  expiresAt: z.iso.datetime({ offset: true }),
-  refreshToken: z.string().min(1),
-});
 
 export type LoginState = {
   fieldErrors?: Partial<Record<keyof LoginInput, string[]>>;
@@ -71,7 +65,9 @@ export const login = async (
       };
     }
 
-    const parsedBody = loginResponseSchema.safeParse(await response.json());
+    const parsedBody = authTokensResponseSchema.safeParse(
+      await response.json(),
+    );
 
     if (!parsedBody.success) {
       console.error(

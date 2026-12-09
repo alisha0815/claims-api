@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import "server-only";
+import { z } from "zod";
 
 type SessionTokens = {
   accessToken: string;
@@ -7,10 +8,18 @@ type SessionTokens = {
   refreshToken: string;
 };
 
-// Keep in sync with Jwt:RefreshTokenDays in ClaimsApi/appsettings.json
-const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60;
+export const authTokensResponseSchema = z.object({
+  accessToken: z.string().min(1),
+  expiresAt: z.iso.datetime({ offset: true }),
+  refreshToken: z.string().min(1),
+});
 
-const baseCookieOptions = {
+export type AuthTokensResponse = z.infer<typeof authTokensResponseSchema>;
+
+// Keep in sync with Jwt:RefreshTokenDays in ClaimsApi/appsettings.json
+export const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60;
+
+export const baseCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",
