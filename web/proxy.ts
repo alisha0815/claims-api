@@ -1,3 +1,4 @@
+import { API_TIMEOUT_MS } from "@/lib/api";
 import { getApiBaseUrl } from "@/lib/config";
 import {
   ACCESS_TOKEN_COOKIE,
@@ -68,6 +69,7 @@ export const proxy = async (request: NextRequest) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refreshToken }),
         cache: "no-store",
+        signal: AbortSignal.timeout(API_TIMEOUT_MS),
       });
 
       if (res.ok) {
