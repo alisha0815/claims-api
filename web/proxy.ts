@@ -38,6 +38,11 @@ const setSessionCookies = (response: NextResponse, tokens: RefreshedTokens) => {
   });
 };
 
+const clearSessionCookies = (response: NextResponse) => {
+  response.cookies.delete(ACCESS_TOKEN_COOKIE);
+  response.cookies.delete(REFRESH_TOKEN_COOKIE);
+};
+
 export const proxy = async (request: NextRequest) => {
   let hasSession = request.cookies.has(ACCESS_TOKEN_COOKIE);
 
@@ -54,6 +59,7 @@ export const proxy = async (request: NextRequest) => {
   const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 
   let newTokens: RefreshedTokens | null = null;
+  let refreshRejected = false;
 
   if (!hasSession && refreshToken) {
     try {
@@ -70,6 +76,8 @@ export const proxy = async (request: NextRequest) => {
 
         request.cookies.set(ACCESS_TOKEN_COOKIE, data.accessToken);
         newTokens = data;
+      } else if (res.status === 401) {
+        refreshRejected = true;
       }
     } catch (error) {
       console.error(error);
@@ -85,7 +93,13 @@ export const proxy = async (request: NextRequest) => {
       }
       return response;
     }
-    return NextResponse.next();
+
+    const response = NextResponse.next();
+
+    if (refreshRejected) {
+      clearSessionCookies(response);
+    }
+    return response;
   }
 
   if (hasSession) {
@@ -103,7 +117,12 @@ export const proxy = async (request: NextRequest) => {
   if (pathname !== "/") {
     loginUrl.searchParams.set("next", pathname + search);
   }
-  return NextResponse.redirect(loginUrl);
+  const response = NextResponse.redirect(loginUrl);
+
+  if (refreshRejected) {
+    clearSessionCookies(response);
+  }
+  return response;
 };
 
 export const config = {
