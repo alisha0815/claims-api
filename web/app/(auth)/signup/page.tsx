@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import type { Metadata } from "next";
+import { SignupForm } from "./_components/signup-form";
 
 export const metadata: Metadata = {
   title: "Create account",
@@ -22,7 +23,9 @@ const SignupPage = () => {
             <h2 id="sign-up-title">Create account</h2>
           </CardTitle>
         </CardHeader>
-        <CardContent>{/* TODO(PR 2): SignupForm */}</CardContent>
+        <CardContent>
+          <SignupForm />
+        </CardContent>
       </Card>
     </div>
   );
