@@ -1,0 +1,31 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Create account",
+};
+
+const SignupPage = () => {
+  return (
+    <div className="grid gap-section lg:grid-cols-[1fr_420px] lg:gap-14">
+      <div className="flex flex-col gap-4 lg:pt-6">
+        <h1 className="text-display-lg">Something went wrong on your trip?</h1>
+        <p className="text-body-lg text-muted-foreground">
+          Create an account to report a claim and follow it until it is decided.
+        </p>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h2 id="sign-up-title">Create account</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>{/* TODO(PR 2): SignupForm */}</CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default SignupPage;
