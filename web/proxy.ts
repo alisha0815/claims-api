@@ -11,7 +11,7 @@ import {
 import { type NextRequest, NextResponse } from "next/server";
 
 const PUBLIC_PATHS = ["/dev", "/auth/signout"];
-const LOGGED_OUT_ONLY_PATHS = ["/login"];
+const LOGGED_OUT_ONLY_PATHS = ["/login", "/signup"];
 
 const matchPaths = (pathname: string, paths: string[]) => {
   return paths.some(

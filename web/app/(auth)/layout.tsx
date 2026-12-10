@@ -1,4 +1,4 @@
-const LoginLayout = ({ children }: LayoutProps<"/login">) => {
+const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       <header className="border-b bg-card">
@@ -15,4 +15,4 @@ const LoginLayout = ({ children }: LayoutProps<"/login">) => {
   );
 };
 
-export default LoginLayout;
+export default AuthLayout;
