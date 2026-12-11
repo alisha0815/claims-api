@@ -84,13 +84,25 @@ describe("signup register call", () => {
 
   it("shows a generic error and keeps the username on a non-201 status", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    fetchMock.mockResolvedValue(new Response(null, { status: 409 }));
+    fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
 
     const state = await submit({ username: "bob", password: "12345678" });
 
     expect(state).toEqual({
       error: "Something went wrong. Try again.",
       username: "bob",
+    });
+  });
+
+  it("shows a username error when the username is taken (409)", async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 409 }));
+
+    const state = await submit({ username: "alice", password: "12345678" });
+
+    expect(state).toEqual({
+      fieldErrors: { username: ["That username is taken."] },
+      username: "alice",
+      usernameTaken: true,
     });
   });
 

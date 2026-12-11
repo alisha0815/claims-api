@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { signup, SignupState } from "../actions";
 import { useActionState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import Link from "next/link";
 
 const initialState: SignupState = { username: "" };
 
@@ -42,7 +43,18 @@ export const SignupForm = () => {
             aria-describedby={usernameFieldError ? "username-error" : undefined}
             aria-invalid={!!usernameFieldError}
           />
-          <FieldError id="username-error">{usernameFieldError}</FieldError>
+          <FieldError id="username-error">
+            {usernameFieldError}
+            {state.usernameTaken && (
+              <>
+                {" "}
+                Already have an account?{" "}
+                <Link href="/login" className="underline underline-offset-4">
+                  Log in
+                </Link>
+              </>
+            )}
+          </FieldError>
         </Field>
 
         <Field>
