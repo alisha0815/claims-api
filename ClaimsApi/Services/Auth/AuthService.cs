@@ -17,13 +17,13 @@ public class AuthService(
     ITokenService tokenService
 ) : IAuthService
 {
-    private string IssueRefreshToken(int userId)
+    private string IssueRefreshToken(User user)
     {
         var issued = tokenService.CreateRefreshToken();
 
         var entity = new RefreshToken
         {
-            UserId = userId,
+            User = user,
             TokenHash = RefreshTokenHasher.Hash(issued.Token),
             ExpiresAt = issued.ExpiresAt,
         };
@@ -164,7 +164,7 @@ public class AuthService(
 
         var jwt = tokenService.CreateToken(user);
 
-        var issuedRefreshToken = IssueRefreshToken(user.Id);
+        var issuedRefreshToken = IssueRefreshToken(user);
 
         await db.SaveChangesAsync(cancellationToken);
 
@@ -193,7 +193,7 @@ public class AuthService(
 
         var user = await db.Users.FirstAsync(u => u.Id == found.UserId, cancellationToken);
 
-        var newRefreshToken = IssueRefreshToken(user.Id);
+        var newRefreshToken = IssueRefreshToken(user);
 
         // create a new AT
         var jwt = tokenService.CreateToken(user);

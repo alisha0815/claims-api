@@ -69,7 +69,7 @@ public class AppDbContext : DbContext
 
         modelBuilder
             .Entity<RefreshToken>()
-            .HasOne<User>()
+            .HasOne<User>(r => r.User)
             .WithMany()
             .HasForeignKey(r => r.UserId)
             .OnDelete(DeleteBehavior.Cascade);
