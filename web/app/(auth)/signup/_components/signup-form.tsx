@@ -50,7 +50,7 @@ export const SignupForm = () => {
                 {" "}
                 Already have an account?{" "}
                 <Link href="/login" className="underline underline-offset-4">
-                  Log in
+                  Sign in
                 </Link>
               </>
             )}
