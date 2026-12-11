@@ -44,7 +44,7 @@ export const SignupForm = () => {
             aria-invalid={!!usernameFieldError}
           />
           <FieldError id="username-error">
-            {usernameFieldError}{" "}
+            {usernameFieldError}
             {state.usernameTaken && (
               <>
                 {" "}
