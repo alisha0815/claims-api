@@ -102,7 +102,6 @@ describe("signup register call", () => {
     expect(state).toEqual({
       fieldErrors: { username: ["That username is taken."] },
       username: "alice",
-      usernameTaken: true,
     });
   });
 

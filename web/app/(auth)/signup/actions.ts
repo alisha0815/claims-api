@@ -19,7 +19,6 @@ export type SignupState = {
   fieldErrors?: Partial<Record<keyof signupInput, string[]>>;
   username: string;
   error?: string;
-  usernameTaken?: boolean;
 };
 
 type signupInput = z.infer<typeof signupSchema>;
@@ -59,7 +58,6 @@ export const signup = async (
       return {
         fieldErrors: { username: ["That username is taken."] },
         username,
-        usernameTaken: true,
       };
     }
 

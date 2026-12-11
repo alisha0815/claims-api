@@ -1,6 +1,13 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SignupForm } from "./_components/signup-form";
 
 export const metadata: Metadata = {
@@ -26,6 +33,17 @@ const SignupPage = () => {
         <CardContent>
           <SignupForm />
         </CardContent>
+        <CardFooter className="justify-center text-sm text-muted-foreground">
+          <p>
+            Already have an account?{" "}
+            <Link
+              href="/login"
+              className="text-foreground underline underline-offset-4"
+            >
+              Sign in
+            </Link>
+          </p>
+        </CardFooter>
       </Card>
     </div>
   );
