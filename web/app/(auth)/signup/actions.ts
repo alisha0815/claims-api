@@ -19,6 +19,7 @@ export type SignupState = {
   fieldErrors?: Partial<Record<keyof signupInput, string[]>>;
   username: string;
   error?: string;
+  usernameTaken?: boolean;
 };
 
 type signupInput = z.infer<typeof signupSchema>;
@@ -53,6 +54,14 @@ export const signup = async (
       body: JSON.stringify(parsed.data),
       cache: "no-store",
     });
+
+    if (response.status === 409) {
+      return {
+        fieldErrors: { username: ["That username is taken."] },
+        username,
+        usernameTaken: true,
+      };
+    }
 
     if (response.status !== 201) {
       console.error("Register API failed:", response);
