@@ -1,5 +1,7 @@
 "use server";
 
+import { getApiBaseUrl } from "@/lib/config";
+import { redirect } from "next/navigation";
 import z from "zod";
 
 const signupSchema = z.object({
@@ -36,5 +38,34 @@ export const signup = async (
     };
   }
 
-  return { username: parsed.data.username };
+  const { username } = parsed.data;
+
+  console.log({ username });
+
+  try {
+    const baseUrl = getApiBaseUrl();
+
+    const response = await fetch(`${baseUrl}/api/auth/register`, {
+      method: "POST",
+      headers: { "Content-type": "application/json" },
+      body: JSON.stringify(parsed.data),
+      cache: "no-store",
+    });
+
+    if (response.status !== 201) {
+      console.error("Register API failed:", response);
+      return {
+        error: "Something wrong. Try again.",
+        username,
+      };
+    }
+  } catch (error) {
+    console.error("Register API failed:", error);
+    return {
+      error: "Something went wrong. Try again.",
+      username,
+    };
+  }
+
+  redirect("/login");
 };
