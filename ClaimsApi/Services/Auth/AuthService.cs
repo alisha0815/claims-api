@@ -76,6 +76,7 @@ public class AuthService(
         user.PasswordHash = hasher.HashPassword(user, request.Password);
 
         db.Users.Add(user);
+        IssueRefreshToken(user);
 
         try
         {

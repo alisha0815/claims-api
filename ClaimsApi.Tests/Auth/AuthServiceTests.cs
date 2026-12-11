@@ -222,17 +222,18 @@ public class AuthServiceTests(PostgresFixture fixture) : IClassFixture<PostgresF
         );
 
         // Assert
+        var refreshToken = result.Response!.RefreshToken;
+
         await using var assertDb = fixture.CreateDbContext();
 
+        // Register also issues a refresh token, so find the login one by its hash.
         var saved = await assertDb.RefreshTokens.SingleAsync(
-            t => t.UserId == userId,
+            t => t.TokenHash == RefreshTokenHasher.Hash(refreshToken),
             CancellationToken.None
         );
 
-        var refreshToken = result.Response!.RefreshToken;
-
         Assert.NotEqual(refreshToken, saved.TokenHash);
-        Assert.Equal(RefreshTokenHasher.Hash(refreshToken), saved.TokenHash);
+        Assert.Equal(userId, saved.UserId);
         Assert.Equal(_fixedTime.AddDays(RefreshTokenDays), saved.ExpiresAt);
         Assert.Null(saved.RevokedAt);
     }
