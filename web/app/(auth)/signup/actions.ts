@@ -5,7 +5,11 @@ import { redirect } from "next/navigation";
 import z from "zod";
 
 const signupSchema = z.object({
-  username: z.string().trim().min(1, { error: "Enter a username" }),
+  username: z
+    .string()
+    .trim()
+    .min(1, { error: "Enter a username" })
+    .max(50, { error: "Use 50 characters or fewer." }),
   password: z.string().min(8, {
     error: "Use at least 8 characters.",
   }),
@@ -40,8 +44,6 @@ export const signup = async (
 
   const { username } = parsed.data;
 
-  console.log({ username });
-
   try {
     const baseUrl = getApiBaseUrl();
 
@@ -55,7 +57,7 @@ export const signup = async (
     if (response.status !== 201) {
       console.error("Register API failed:", response);
       return {
-        error: "Something wrong. Try again.",
+        error: "Something went wrong. Try again.",
         username,
       };
     }
