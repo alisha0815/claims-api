@@ -4,7 +4,7 @@ namespace ClaimsApi.Services.Auth;
 
 public interface IAuthService
 {
-    Task<RegisterResult> RegisterAsync(
+    Task<SignupResult> RegisterAsync(
         RegisterRequest request,
         CancellationToken cancellationToken = default
     );

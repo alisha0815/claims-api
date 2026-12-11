@@ -46,7 +46,7 @@ public class AuthService(
         );
     }
 
-    public async Task<RegisterResult> RegisterAsync(
+    public async Task<SignupResult> RegisterAsync(
         RegisterRequest request,
         CancellationToken cancellationToken = default
     )
@@ -60,7 +60,7 @@ public class AuthService(
 
         if (usernameTaken)
         {
-            return new RegisterResult(RegisterStatus.UsernameTaken, null);
+            return new SignupResult(RegisterStatus.UsernameTaken, null);
         }
 
         var now = timeProvider.GetUtcNow();
@@ -76,7 +76,7 @@ public class AuthService(
         user.PasswordHash = hasher.HashPassword(user, request.Password);
 
         db.Users.Add(user);
-        IssueRefreshToken(user);
+        var refreshToken = IssueRefreshToken(user);
 
         try
         {
@@ -87,10 +87,10 @@ public class AuthService(
         catch (UniqueConstraintException ex)
             when (ex.ConstraintProperties.Contains(nameof(User.Username)))
         {
-            return new RegisterResult(RegisterStatus.UsernameTaken, null);
+            return new SignupResult(RegisterStatus.UsernameTaken, null);
         }
 
-        return new RegisterResult(RegisterStatus.Created, user.ToRegisterResponse());
+        return new SignupResult(RegisterStatus.Created, new SignupResponse(refreshToken));
     }
 
     public async Task<RegisterResult> CreateHandlerAsync(

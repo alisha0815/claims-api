@@ -73,7 +73,7 @@ public class AuthServiceTests(PostgresFixture fixture) : IClassFixture<PostgresF
 
         await using var assertDb = fixture.CreateDbContext();
 
-        var saved = await assertDb.Users.SingleAsync(u => u.Id == result.Response.Id);
+        var saved = await assertDb.Users.SingleAsync(u => u.Username == "alice");
 
         Assert.NotEmpty(saved.PasswordHash);
         Assert.NotEqual(Password, saved.PasswordHash);
@@ -89,10 +89,16 @@ public class AuthServiceTests(PostgresFixture fixture) : IClassFixture<PostgresF
         // Ids start at 100 to stay clear of the seeded customer (Id 1).
         Assert.InRange(saved.Id, 100, int.MaxValue);
 
-        Assert.Equal(
-            new RegisterResponse(saved.Id, "alice", Roles.Customer, _fixedTime),
-            result.Response
+        // Signup also logs the user in: the returned refresh token is saved for this user.
+        var refreshToken = result.Response.RefreshToken;
+        Assert.NotEmpty(refreshToken);
+
+        var savedToken = await assertDb.RefreshTokens.SingleAsync(t =>
+            t.TokenHash == RefreshTokenHasher.Hash(refreshToken)
         );
+
+        Assert.Equal(saved.Id, savedToken.UserId);
+        Assert.Null(savedToken.RevokedAt);
     }
 
     [Fact]
@@ -131,9 +137,9 @@ public class AuthServiceTests(PostgresFixture fixture) : IClassFixture<PostgresF
         await using var arrangeDb = fixture.CreateDbContext();
         var arrangeService = CreateAuthService(arrangeDb);
 
-        var registerResult = await arrangeService.RegisterAsync(ValidRegisterRequest("bob"));
+        await arrangeService.RegisterAsync(ValidRegisterRequest("bob"));
 
-        var userId = registerResult.Response!.Id;
+        var userId = (await arrangeDb.Users.SingleAsync(u => u.Username == "bob")).Id;
 
         // Act
         await using var actDb = fixture.CreateDbContext();
@@ -205,11 +211,9 @@ public class AuthServiceTests(PostgresFixture fixture) : IClassFixture<PostgresF
         await using var arrangeDb = fixture.CreateDbContext();
         var arrangeService = CreateAuthService(arrangeDb);
 
-        var registered = await arrangeService.RegisterAsync(
-            ValidRegisterRequest("carol"),
-            CancellationToken.None
-        );
-        var userId = registered.Response!.Id;
+        await arrangeService.RegisterAsync(ValidRegisterRequest("carol"), CancellationToken.None);
+
+        var userId = (await arrangeDb.Users.SingleAsync(u => u.Username == "carol")).Id;
 
         // Act
         await using var actDb = fixture.CreateDbContext();
