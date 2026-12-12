@@ -11,11 +11,11 @@ namespace ClaimsApi.Controllers;
 public class AuthController(IAuthService authService) : ControllerBase
 {
     [HttpPost("register")]
-    [ProducesResponseType<RegisterResponse>(StatusCodes.Status201Created)]
+    [ProducesResponseType<SignupResponse>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
     [AllowAnonymous]
-    public async Task<ActionResult<RegisterResponse>> RegisterUser(
+    public async Task<ActionResult<SignupResponse>> RegisterUser(
         RegisterRequest request,
         CancellationToken cancellationToken
     )
