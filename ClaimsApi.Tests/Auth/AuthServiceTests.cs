@@ -99,6 +99,11 @@ public class AuthServiceTests(PostgresFixture fixture) : IClassFixture<PostgresF
 
         Assert.Equal(saved.Id, savedToken.UserId);
         Assert.Null(savedToken.RevokedAt);
+
+        // The access token is created after SaveChanges, so sub is the real user id (not 0).
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(result.Response.AccessToken);
+        Assert.Equal(saved.Id.ToString(), jwt.Subject);
+        Assert.Equal(_fixedTime.AddMinutes(ExpiresMinutes), result.Response.ExpiresAt);
     }
 
     [Fact]

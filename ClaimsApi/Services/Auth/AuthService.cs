@@ -90,7 +90,12 @@ public class AuthService(
             return new SignupResult(RegisterStatus.UsernameTaken, null);
         }
 
-        return new SignupResult(RegisterStatus.Created, new SignupResponse(refreshToken));
+        var jwt = tokenService.CreateToken(user);
+
+        return new SignupResult(
+            RegisterStatus.Created,
+            new SignupResponse(jwt.Token, jwt.ExpiresAt, refreshToken)
+        );
     }
 
     public async Task<RegisterResult> CreateHandlerAsync(
