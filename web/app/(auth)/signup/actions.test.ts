@@ -11,7 +11,19 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+// createSession reads cookies() from next/headers, which only exists inside a Next request
+const cookieSet = vi.fn();
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ set: cookieSet }),
+}));
+
 const fetchMock = vi.fn<typeof fetch>();
+
+const tokens = {
+  accessToken: "access",
+  expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+  refreshToken: "refresh",
+};
 
 beforeEach(() => {
   vi.stubEnv("API_BASE_URL", "http://api.test");
@@ -22,6 +34,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   fetchMock.mockReset();
+  cookieSet.mockReset();
 });
 
 const submit = (fields: Record<string, string>) => {
@@ -66,12 +79,12 @@ describe("signup validation", () => {
 });
 
 describe("signup register call", () => {
-  it("posts the trimmed username and redirects to /login on 201", async () => {
-    fetchMock.mockResolvedValue(new Response(null, { status: 201 }));
+  it("posts the trimmed username, saves the session, and redirects to / on 201", async () => {
+    fetchMock.mockResolvedValue(Response.json(tokens, { status: 201 }));
 
     await expect(
       submit({ username: " bob ", password: "12345678" }),
-    ).rejects.toThrow("NEXT_REDIRECT /login");
+    ).rejects.toThrow("NEXT_REDIRECT /");
 
     expect(fetchMock).toHaveBeenCalledOnce();
     const [url, init] = fetchMock.mock.calls[0];
@@ -80,6 +93,29 @@ describe("signup register call", () => {
       username: "bob",
       password: "12345678",
     });
+    expect(cookieSet).toHaveBeenCalledWith(
+      "access_token",
+      "access",
+      expect.anything(),
+    );
+    expect(cookieSet).toHaveBeenCalledWith(
+      "refresh_token",
+      "refresh",
+      expect.anything(),
+    );
+  });
+
+  it("shows a generic error when the 201 body has no tokens", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock.mockResolvedValue(Response.json({ id: 1 }, { status: 201 }));
+
+    const state = await submit({ username: "bob", password: "12345678" });
+
+    expect(state).toEqual({
+      error: "Something went wrong. Try again.",
+      username: "bob",
+    });
+    expect(cookieSet).not.toHaveBeenCalled();
   });
 
   it("shows a generic error and keeps the username on a non-201 status", async () => {

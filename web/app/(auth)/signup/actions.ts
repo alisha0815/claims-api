@@ -1,6 +1,7 @@
 "use server";
 
 import { getApiBaseUrl } from "@/lib/config";
+import { authTokensResponseSchema, createSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import z from "zod";
 
@@ -68,6 +69,29 @@ export const signup = async (
         username,
       };
     }
+
+    const parsedBody = authTokensResponseSchema.safeParse(
+      await response.json(),
+    );
+
+    if (!parsedBody.success) {
+      console.error(
+        "Unexpected register response:",
+        z.flattenError(parsedBody.error),
+      );
+      return {
+        error: "Something went wrong. Try again.",
+        username,
+      };
+    }
+
+    const { accessToken, expiresAt, refreshToken } = parsedBody.data;
+
+    await createSession({
+      accessToken,
+      expiresAt: new Date(expiresAt),
+      refreshToken,
+    });
   } catch (error) {
     console.error("Register API failed:", error);
     return {
@@ -76,5 +100,5 @@ export const signup = async (
     };
   }
 
-  redirect("/login");
+  redirect("/");
 };
