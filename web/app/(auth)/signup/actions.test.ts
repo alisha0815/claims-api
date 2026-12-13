@@ -84,7 +84,7 @@ describe("signup register call", () => {
 
     await expect(
       submit({ username: " bob ", password: "12345678" }),
-    ).rejects.toThrow("NEXT_REDIRECT /");
+    ).rejects.toThrow(/^NEXT_REDIRECT \/$/);
 
     expect(fetchMock).toHaveBeenCalledOnce();
     const [url, init] = fetchMock.mock.calls[0];
