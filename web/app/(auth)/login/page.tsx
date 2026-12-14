@@ -8,10 +8,26 @@ import {
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { LoginForm } from "./_components/login-form";
 
 export const metadata: Metadata = {
   title: "Sign in",
+};
+
+const linkClassName = "text-foreground underline underline-offset-4";
+
+const SignupLink = async ({ next }: { next: Promise<string | undefined> }) => {
+  const value = await next;
+  const href = value
+    ? `/signup?${new URLSearchParams({ next: value })}`
+    : "/signup";
+
+  return (
+    <Link href={href} className={linkClassName}>
+      Sign up
+    </Link>
+  );
 };
 
 const LoginPage = ({ searchParams }: PageProps<"/login">) => {
@@ -41,12 +57,15 @@ const LoginPage = ({ searchParams }: PageProps<"/login">) => {
         <CardFooter className="justify-center text-sm text-muted-foreground">
           <p>
             Don&apos;t have an account?{" "}
-            <Link
-              href="/signup"
-              className="text-foreground underline underline-offset-4"
+            <Suspense
+              fallback={
+                <Link href="/signup" className={linkClassName}>
+                  Sign up
+                </Link>
+              }
             >
-              Sign up
-            </Link>
+              <SignupLink next={next} />
+            </Suspense>
           </p>
         </CardFooter>
       </Card>
