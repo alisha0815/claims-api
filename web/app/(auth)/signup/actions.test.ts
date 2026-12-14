@@ -152,4 +152,24 @@ describe("signup register call", () => {
       username: "bob",
     });
   });
+
+  it("redirects to next after signup", async () => {
+    fetchMock.mockResolvedValue(Response.json(tokens, { status: 201 }));
+
+    await expect(
+      submit({
+        username: "bob",
+        password: "12345678",
+        next: "/claims?status=open",
+      }),
+    ).rejects.toThrow(/^NEXT_REDIRECT \/claims\?status=open$/);
+  });
+
+  it("ignores a next that points to another site", async () => {
+    fetchMock.mockResolvedValue(Response.json(tokens, { status: 201 }));
+
+    await expect(
+      submit({ username: "bob", password: "12345678", next: "//evil.com" }),
+    ).rejects.toThrow(/^NEXT_REDIRECT \/$/);
+  });
 });
