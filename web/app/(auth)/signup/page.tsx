@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card";
 
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AuthSwitchLink } from "../_components/auth-switch-link";
 import { SignupForm } from "./_components/signup-form";
 
 export const metadata: Metadata = {
@@ -40,12 +40,9 @@ const SignupPage = ({ searchParams }: PageProps<"/signup">) => {
         <CardFooter className="justify-center text-sm text-muted-foreground">
           <p>
             Already have an account?{" "}
-            <Link
-              href="/login"
-              className="text-foreground underline underline-offset-4"
-            >
+            <AuthSwitchLink href="/login" next={next}>
               Sign in
-            </Link>
+            </AuthSwitchLink>
           </p>
         </CardFooter>
       </Card>
