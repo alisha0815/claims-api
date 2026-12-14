@@ -14,7 +14,11 @@ export const metadata: Metadata = {
   title: "Create account",
 };
 
-const SignupPage = () => {
+const SignupPage = ({ searchParams }: PageProps<"/signup">) => {
+  const next = searchParams.then(({ next }) =>
+    typeof next === "string" ? next : undefined,
+  );
+
   return (
     <div className="grid gap-section lg:grid-cols-[1fr_420px] lg:gap-14">
       <div className="flex flex-col gap-4 lg:pt-6">
@@ -31,7 +35,7 @@ const SignupPage = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <SignupForm />
+          <SignupForm next={next} />
         </CardContent>
         <CardFooter className="justify-center text-sm text-muted-foreground">
           <p>
