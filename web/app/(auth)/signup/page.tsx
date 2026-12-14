@@ -7,14 +7,18 @@ import {
 } from "@/components/ui/card";
 
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AuthSwitchLink } from "../_components/auth-switch-link";
 import { SignupForm } from "./_components/signup-form";
 
 export const metadata: Metadata = {
   title: "Create account",
 };
 
-const SignupPage = () => {
+const SignupPage = ({ searchParams }: PageProps<"/signup">) => {
+  const next = searchParams.then(({ next }) =>
+    typeof next === "string" ? next : undefined,
+  );
+
   return (
     <div className="grid gap-section lg:grid-cols-[1fr_420px] lg:gap-14">
       <div className="flex flex-col gap-4 lg:pt-6">
@@ -31,17 +35,14 @@ const SignupPage = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <SignupForm />
+          <SignupForm next={next} />
         </CardContent>
         <CardFooter className="justify-center text-sm text-muted-foreground">
           <p>
             Already have an account?{" "}
-            <Link
-              href="/login"
-              className="text-foreground underline underline-offset-4"
-            >
+            <AuthSwitchLink href="/login" next={next}>
               Sign in
-            </Link>
+            </AuthSwitchLink>
           </p>
         </CardFooter>
       </Card>

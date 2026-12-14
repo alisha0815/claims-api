@@ -10,12 +10,13 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { signup, SignupState } from "../actions";
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { NextField } from "../../_components/next-field";
 
 const initialState: SignupState = { username: "" };
 
-export const SignupForm = () => {
+export const SignupForm = ({ next }: { next: Promise<string | undefined> }) => {
   const [state, formAction, pending] = useActionState(signup, initialState);
 
   const usernameFieldError = state.fieldErrors?.username?.[0];
@@ -30,6 +31,10 @@ export const SignupForm = () => {
             <AlertDescription>{state.error}</AlertDescription>
           </Alert>
         )}
+        <Suspense fallback={null}>
+          <NextField next={next} />
+        </Suspense>
+
         <Field>
           <FieldLabel htmlFor="username">Username</FieldLabel>
           <Input

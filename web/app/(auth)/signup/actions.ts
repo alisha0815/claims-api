@@ -1,6 +1,7 @@
 "use server";
 
 import { getApiBaseUrl } from "@/lib/config";
+import { getSafeRedirectPath } from "@/lib/redirect";
 import { authTokensResponseSchema, createSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import z from "zod";
@@ -100,5 +101,5 @@ export const signup = async (
     };
   }
 
-  redirect("/");
+  redirect(getSafeRedirectPath(formData.get("next")));
 };
